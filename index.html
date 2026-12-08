@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crops & Climate 1961-2023</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+
+    <section id="chart-left" class="panel panel-left"></section>
+    <section id="chart-right" class="panel panel-right"></section>
+    <section id="chart-bottom" class="panel panel-bottom">
+      <div class="year-controls">
+      <button id="play-toggle" type="button">Play</button>
+      <input id="year-slider" type="range" min="1961" max="2023" value="1961" step="1" />
+      <span id="year-label">2022</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="leftPanel.js"></script>
+  <script src="rightPanel.js"></script>
+  <script src="bottom.js"></script>
+</body>
+</html>

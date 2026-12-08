@@ -1,0 +1,148 @@
+
+(() => {
+  let allData = [];
+  let currentYear = 1961;
+
+  const margin = { top: 15, right: 20, bottom: 25, left: 40 };
+  const width = 520 - margin.left - margin.right;
+  const height = 280 - margin.top - margin.bottom;
+
+  const svg = d3.select("#chart-right")
+    .append("svg")
+    .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const xAxis = svg.append("g").attr("transform", `translate(0,${height})`);
+  const yAxis = svg.append("g");
+  const dots = svg.append("g");
+
+  const xScale = d3.scaleLinear().range([0, width]);
+  const yScale = d3.scaleLinear().range([height, 0]);
+  const sizeScale = d3.scalePow().range([2, 30]).exponent(0.6);
+
+  const hash = (str) => [...str].reduce(
+    (h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0
+  );
+
+  const color = (country) =>
+    d3.schemeSet3[Math.abs(hash(String(country))) % d3.schemeSet3.length];
+
+  var tooltip = d3.select("#chart-right")
+    .append("div")
+      .style("opacity", 0)
+      .attr("class", "tooltip")
+      .style("position", "fixed")
+      .style("background-color", "black")
+      .style("border-radius", "5px")
+      .style("padding", "10px")
+      .style("color", "white")
+      .style("pointer-events", "none")
+      .style("user-select", "none");
+  //const tooltip = (d) =>
+  //  `${d.country} (${d.year}): (${d.cropAmount}, ${d.tempVal})`;
+
+  function render(year) {
+    currentYear = Number(year);
+    const data = allData.filter(d => d.year === currentYear);
+
+    variableAxes = true
+    if (variableAxes) {
+      xScale.domain([0, d3.max(allData, d => d.cropAmount) || 0]).nice();
+      yScale.domain([
+        d3.min(allData, d => d.tempVal || 0),
+        d3.max(allData, d => d.tempVal) || 0
+      ]).nice();
+    }else{
+      xScale.domain([0, d3.max(data, d => d.cropAmount) || 0]).nice();
+      yScale.domain([
+        d3.min(data, d => d.tempVal || 0),
+        d3.max(data, d => d.tempVal) || 0
+      ]).nice();
+    }
+
+    sizeScale.domain([0, d3.max(allData, d => d.pop || 0)]).nice();
+
+    xAxis.transition().duration(250).call(d3.axisBottom(xScale));
+    yAxis.transition().duration(250).call(d3.axisLeft(yScale));
+
+    dots.selectAll("circle.dot")
+      .data(data, d => d.country)
+      .join(
+        enter => enter.append("circle")
+          .on("mouseover", showTooltip )
+          .on("mousemove", moveTooltip )
+          .on("mouseleave", hideTooltip )
+          .attr("class", "dot")
+          .attr("cx", d => xScale(d.cropAmount))
+          .attr("cy", d => yScale(d.tempVal))
+          .attr("fill", d => color(d.country))
+          .attr("r", 0)
+          .style("opacity", 0.7)
+          .call(enter => enter.transition().duration(250).attr("r", d => sizeScale(d.pop))),
+
+        update => update
+          .on("mouseover", showTooltip )
+          .on("mousemove", moveTooltip )
+          .on("mouseleave", hideTooltip )
+          .transition().duration(500)
+          .attr("cx", d => xScale(d.cropAmount))
+          .attr("cy", d => yScale(d.tempVal))
+          .attr("fill", d => color(d.country))
+          .attr("r", d => sizeScale(d.pop))
+          .style("opacity", 0.7),
+
+        exit => exit.transition().duration(200)
+          .attr("r", 0)
+          .remove()
+      );
+  }
+
+  d3.csv("data/merged.csv", d => ({
+    country: d.Area,
+    year: +d.Year,
+    pop: +d["Pop Amount"],
+    cropAmount: +d["Crop Amount"],
+    cropPer: +d["Crop Per Capita"],
+    tempVal: +d["Temp Val"]
+  })).then(data => {
+    allData = data;
+    render(currentYear);
+  });
+
+  window.addEventListener("yearChange", e => {
+    if (allData.length) render(e.detail.year);
+  });
+    
+
+
+  //source: https://d3-graph-gallery.com/graph/bubble_tooltip.html
+  function showTooltip(event, d) {
+    tooltip
+      .transition()
+      .duration(200)
+      .style("opacity", 0.6);
+
+    tooltip
+      .html(`
+        <strong>${d.country}</strong> <br/> 
+        Crop Production: ${d.cropAmount} <br/>
+        Temperature: ${d.tempVal} <br/>
+        Population: ${d.pop*1000}
+        `)
+      .style("left", `${event.pageX + 15}px`)
+      .style("top", `${event.pageY + 15}px`);
+  }
+
+  function moveTooltip(event) {
+    tooltip
+      .style("left", `${event.pageX + 15}px`)
+      .style("top", `${event.pageY + 15}px`);
+  }
+
+  function hideTooltip() {
+    tooltip.transition()
+      .duration(200)
+      .style("opacity", 0)
+  }
+})();
