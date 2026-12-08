@@ -3,7 +3,7 @@
   let allData = [];
   let currentYear = 1961;
 
-  const margin = { top: 15, right: 20, bottom: 25, left: 40 };
+  const margin = { top: 15, right: 20, bottom: 25, left: 60 };
   const width = 520 - margin.left - margin.right;
   const height = 280 - margin.top - margin.bottom;
 
@@ -39,8 +39,24 @@
       .style("color", "white")
       .style("pointer-events", "none")
       .style("user-select", "none");
-  //const tooltip = (d) =>
-  //  `${d.country} (${d.year}): (${d.cropAmount}, ${d.tempVal})`;
+    
+
+  svg
+    .append("text")
+    .attr("x", width / 2)
+    .attr("y", height + 36)
+    .attr("font-size", 12)
+    .attr("text-anchor", "middle")
+    .text("Crop Production (Kg/Ha)");
+
+  svg
+    .append("text")
+    .attr("transform", "rotate(-90)")
+    .attr("font-size", 12)
+    .attr("x", -height / 2)
+    .attr("y", -38)
+    .attr("text-anchor", "middle")
+    .text("Temperature (℃)");
 
   function render(year) {
     currentYear = Number(year);
@@ -114,9 +130,7 @@
     if (allData.length) render(e.detail.year);
   });
     
-
-
-  //source: https://d3-graph-gallery.com/graph/bubble_tooltip.html
+  //modified from - https://d3-graph-gallery.com/graph/bubble_tooltip.html
   function showTooltip(event, d) {
     tooltip
       .transition()
