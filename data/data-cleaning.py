@@ -6,6 +6,7 @@ import re
 crops = pd.read_csv("raw-data/WorldWheat.csv")
 temp = pd.read_csv("raw-data/WorldTemp.csv")
 pop = pd.read_csv("raw-data/WorldPop.csv")
+cont = pd.read_csv("raw-data/WorldContinent.csv")
 
 #might not include standard dev
 temp = temp[temp["Element"] == "Temperature change"]
@@ -24,12 +25,29 @@ merged = pd.merge(
     how="left"
 )
 
+l = set()
+
+for i in merged.index:
+    area_val = merged.loc[i, "Area"]
+    if pd.isna(area_val):
+        continue
+
+    mask = cont["Area"].str.contains(str(area_val), case=False, na=False, regex=False)
+    matches = cont.loc[mask, "Continent"]
+
+    if not matches.empty:
+        merged.loc[i, "Continent"] = matches.iloc[0]
+    else:
+        l.add(area_val)
+
+for s in l:
+    print(s)
+
 merged["Crop Per Capita"] = (merged["Crop Amount"] / merged["Pop Amount"])*1000.0
 
 
 crops_2022 = crops[crops["Year"] == 2022]
 temp_2022 = temp[temp["Year"] == 2022]
 
-temp_2022.to_csv("2022-Temp.csv", index=False)
-crops_2022.to_csv("2022-Crop.csv", index=False)
+print("Merged file of size: " + str(merged.size))
 merged.to_csv("merged.csv", index=False)

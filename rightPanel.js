@@ -21,12 +21,7 @@
   const yScale = d3.scaleLinear().range([height, 0]);
   const sizeScale = d3.scalePow().range([2, 30]).exponent(0.6);
 
-  const hash = (str) => [...str].reduce(
-    (h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0
-  );
-
-  const color = (country) =>
-    d3.schemeSet3[Math.abs(hash(String(country))) % d3.schemeSet3.length];
+  const colorScale = d3.scaleOrdinal(d3.schemeTableau10);
 
   var tooltip = d3.select("#chart-right")
     .append("div")
@@ -92,7 +87,7 @@
           .attr("class", "dot")
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
-          .attr("fill", d => color(d.country))
+          .attr("fill", d => colorScale(d.continent))
           .attr("r", 0)
           .style("opacity", 0.7)
           .call(enter => enter.transition().duration(250).attr("r", d => sizeScale(d.pop))),
@@ -104,7 +99,7 @@
           .transition().duration(500)
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
-          .attr("fill", d => color(d.country))
+          .attr("fill", d => colorScale(d.continent))
           .attr("r", d => sizeScale(d.pop))
           .style("opacity", 0.7),
 
@@ -117,6 +112,7 @@
   d3.csv("data/merged.csv", d => ({
     country: d.Area,
     year: +d.Year,
+    continent: d.Continent,
     pop: +d["Pop Amount"],
     cropAmount: +d["Crop Amount"],
     cropPer: +d["Crop Per Capita"],
@@ -139,7 +135,7 @@
 
     tooltip
       .html(`
-        <strong>${d.country}</strong> <br/> 
+        <strong>${d.country} - ${d.continent}</strong> <br/> 
         Crop Production: ${d.cropAmount} <br/>
         Temperature: ${d.tempVal} <br/>
         Population: ${d.pop*1000}
