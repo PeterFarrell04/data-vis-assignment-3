@@ -155,4 +155,35 @@
       .duration(200)
       .style("opacity", 0)
   }
+
+
+
+
+
+//LEGEND
+
+//modified from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
+var legend_keys = ["North America", "South America", "Europe", "Asia", "Oceana", "Africa"]
+
+svg.selectAll("legend-dots")
+  .data(legend_keys)
+  .enter()
+  .append("circle")
+    .attr("cx", width)
+    .attr("cy", function(d,i){ return 5 + i*10})
+    .attr("r", 3)
+    .style("opacity", 0.7)
+    .style("fill", function(d){ return colorScale(d)})
+svg.selectAll("legen-labels")
+  .data(keys)
+  .enter()
+  .append("text")
+    .attr("x", width-10)
+    .attr("y", function(d,i){ return 5 + i*10})
+    .style("fill", function(d){ return colorScale(d)})
+    .text(function(d){ return d})
+    .attr("text-anchor", "end")
+    .attr("font-size", 12)
+    .style("opacity", 0.7)
+    .style("alignment-baseline", "middle")
 })();
