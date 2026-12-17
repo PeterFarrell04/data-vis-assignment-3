@@ -1,0 +1,125 @@
+Area,Year,Crop Amount,Crop Type,Temp Val,Temp Type,Pop Amount,Continent,Code,Crop Per Capita
+Afghanistan,2022,2045.3,Wheat,1.876,Temperature change,40578.842,Asia,AFG,50.40311401690566
+Albania,2022,4296.3,Wheat,1.641,Temperature change,2827.608,Europe,ALB,1519.4114601458193
+Algeria,2022,1666.7,Wheat,1.696,Temperature change,45477.389,Africa,DZA,36.648981761024146
+Angola,2022,591.0,Wheat,0.863,Temperature change,35635.029,Africa,AGO,16.584804799794046
+Argentina,2022,2287.6,Wheat,0.543,Temperature change,45407.904,South America,ARG,50.378894388078336
+Armenia,2022,2450.9,Wheat,1.783,Temperature change,2880.874,Europe,ARM,850.7487658259265
+Australia,2022,3187.5,Wheat,0.757,Temperature change,26200.984,Oceania,AUS,121.65573628837755
+Austria,2022,5795.2,Wheat,2.535,Temperature change,9064.677,Europe,AUT,639.3167677127382
+Azerbaijan,2022,3111.3,Wheat,2.194,Temperature change,10295.304,Europe,AZE,302.2057435117992
+Bangladesh,2022,3450.0,Wheat,1.456,Temperature change,169384.897,Asia,BGD,20.367813548335423
+Belarus,2022,3647.8,Wheat,1.827,Temperature change,9173.237,Europe,BLR,397.656792253378
+Belgium,2022,9057.4,Wheat,2.788,Temperature change,11641.82,Europe,BEL,778.0055008581132
+Bhutan,2022,1075.3,Wheat,1.609,Temperature change,780.914,Asia,BTN,1376.976209928366
+Bolivia (Plurinational State of),2022,1445.5,Wheat,0.726,Temperature change,12077.154,South America,BOL,119.68879423082623
+Bosnia and Herzegovina,2022,5460.0,Wheat,2.063,Temperature change,3204.802,Europe,BIH,1703.6933950989794
+Botswana,2022,2200.0,Wheat,0.085,Temperature change,2439.892,Africa,BWA,901.679254655534
+Brazil,2022,3265.8,Wheat,0.965,Temperature change,210306.415,South America,BRA,15.52877024697511
+Bulgaria,2022,5343.8,Wheat,1.851,Temperature change,6825.864,Europe,BGR,782.8752521292544
+Burundi,2022,734.0,Wheat,,Temperature change,13321.097,Africa,BDI,55.10056716800426
+Cameroon,2022,1337.1,Wheat,0.804,Temperature change,27632.771,Africa,CMR,48.388198201331306
+Canada,2022,3449.0,Wheat,1.256,Temperature change,38821.259,North America,CAN,88.84307435778938
+Chad,2022,1865.3,Wheat,0.594,Temperature change,18455.316,Africa,TCD,101.07114936422656
+Chile,2022,5891.7,Wheat,0.231,Temperature change,19553.036,South America,CHL,301.31893584198383
+China,2022,5855.2,Wheat,1.902,Temperature change,1456769.951,Asia,CHN,4.019303113700758
+"China, mainland",2022,5855.4,Wheat,1.905,Temperature change,1425179.569,Asia,CHN,4.108534901400906
+"China, Taiwan Province of",2022,3000.0,Wheat,1.215,Temperature change,23420.111,Asia,TWN,128.09503763667047
+Colombia,2022,2821.3,Wheat,1.07,Temperature change,51737.944,South America,COL,54.53057817682125
+Croatia,2022,6003.0,Wheat,2.212,Temperature change,3907.027,Europe,HRV,1536.4623791952295
+Cyprus,2022,2336.6,Wheat,1.068,Temperature change,1331.37,Europe,CYP,1755.0342879890638
+Czechia,2022,6072.7,Wheat,2.381,Temperature change,10673.213,Europe,CZE,568.9664396278796
+Democratic People's Republic of Korea,2022,1230.6,Wheat,1.804,Temperature change,26328.845,Asia,PRK,46.73961201108517
+Democratic Republic of the Congo,2022,1125.0,Wheat,1.241,Temperature change,102396.968,Africa,COD,10.986653432941493
+Denmark,2022,8376.0,Wheat,2.231,Temperature change,5902.904,Europe,DNK,1418.9625987480058
+Ecuador,2022,1690.8,Wheat,0.727,Temperature change,17823.897,South America,ECU,94.86140993745643
+Egypt,2022,6698.9,Wheat,0.613,Temperature change,112618.25,Africa,EGY,59.483254268291326
+Eritrea,2022,1000.0,Wheat,0.295,Temperature change,3409.447,Africa,ERI,293.3026968889676
+Estonia,2022,4719.7,Wheat,1.962,Temperature change,1350.091,Europe,EST,3495.8384286688824
+Eswatini,2022,1859.3,Wheat,1.022,Temperature change,1218.917,Africa,SWZ,1525.370472312717
+Ethiopia,2022,2979.1,Wheat,0.848,Temperature change,125384.287,Africa,ETH,23.75975547877064
+Finland,2022,3843.7,Wheat,2.055,Temperature change,5569.299,Europe,FIN,690.1586716748374
+France,2022,6996.7,Wheat,2.869,Temperature change,66277.409,Europe,FRA,105.56689082399103
+Georgia,2022,2850.9,Wheat,1.586,Temperature change,3794.784,Europe,GEO,751.2680563636824
+Germany,2022,7577.3,Wheat,2.593,Temperature change,84086.227,Europe,DEU,90.11344985190024
+Greece,2022,2917.1,Wheat,1.109,Temperature change,10412.48,Europe,GRC,280.15419957589353
+Guatemala,2022,4713.2,Wheat,1.095,Temperature change,17847.877,North America,GTM,264.07622598474876
+Honduras,2022,529.1,Wheat,0.709,Temperature change,10463.872,North America,HND,50.56445644595042
+Hungary,2022,4448.1,Wheat,2.142,Temperature change,9684.306,Europe,HUN,459.31014571410697
+India,2022,3537.3,Wheat,0.867,Temperature change,1425423.212,Asia,IND,2.481578783214034
+Iran (Islamic Republic of),2022,2429.6,Wheat,2.276,Temperature change,89524.246,Asia,IRN,27.139016619028546
+Iraq,2022,2771.4,Wheat,2.22,Temperature change,44070.551,Asia,IRQ,62.885530975094916
+Ireland,2022,10430.5,Wheat,1.752,Temperature change,5110.016,Europe,IRL,2041.187346575823
+Israel,2022,3600.3,Wheat,1.018,Temperature change,9103.151,Asia,ISR,395.5004151859065
+Italy,2022,3720.0,Wheat,2.112,Temperature change,59619.115,Europe,ITA,62.396095614636344
+Japan,2022,4370.9,Wheat,1.303,Temperature change,124997.578,Asia,JPN,34.967877537595164
+Jordan,2022,1891.7,Wheat,1.276,Temperature change,11256.263,Asia,JOR,168.05755160482659
+Kazakhstan,2022,1272.7,Wheat,2.696,Temperature change,20034.609,Asia,KAZ,63.5250730373625
+Kenya,2022,3083.9,Wheat,1.233,Temperature change,54252.461,Africa,KEN,56.84350429743638
+Kuwait,2022,4000.0,Wheat,2.32,Temperature change,4589.511,Asia,KWT,871.5525466656469
+Kyrgyzstan,2022,2542.3,Wheat,2.605,Temperature change,6955.788,Asia,KGZ,365.4941754981607
+Latvia,2022,4724.5,Wheat,1.915,Temperature change,1881.063,Europe,LVA,2511.6117854638574
+Lebanon,2022,2864.9,Wheat,1.141,Temperature change,5744.489,Asia,LBN,498.7214702648052
+Lesotho,2022,810.7,Wheat,0.889,Temperature change,2286.11,Africa,LSO,354.61985643735426
+Libya,2022,765.8,Wheat,0.556,Temperature change,7223.805,Africa,LBY,106.01061352016008
+Lithuania,2022,4735.0,Wheat,1.893,Temperature change,2816.919,Europe,LTU,1680.9145026889307
+Luxembourg,2022,6329.4,Wheat,2.917,Temperature change,653.313,Europe,LUX,9688.158662080808
+Madagascar,2022,2402.3,Wheat,0.923,Temperature change,30437.26,Africa,MDG,78.92628968573388
+Malawi,2022,163.0,Wheat,1.049,Temperature change,20568.728,Africa,MWI,7.924651441742047
+Mali,2022,4601.7,Wheat,1.073,Temperature change,23072.64,Africa,MLI,199.44401680951984
+Mauritania,2022,2175.3,Wheat,1.786,Temperature change,4875.637,Africa,MRT,446.15708675604856
+Mexico,2022,6060.3,Wheat,1.159,Temperature change,128613.117,North America,MEX,47.120388194930385
+Mongolia,2022,1122.8,Wheat,2.226,Temperature change,3386.015,Asia,MNG,331.599239814354
+Montenegro,2022,2742.4,Wheat,1.81,Temperature change,614.648,Europe,MNE,4461.740703622236
+Morocco,2022,1111.4,Wheat,2.247,Temperature change,37329.064,Africa,MAR,29.773047617802582
+Mozambique,2022,1000.0,Wheat,0.847,Temperature change,32656.246,Africa,MOZ,30.622013320208332
+Myanmar,2022,1845.9,Wheat,1.38,Temperature change,53756.787,Asia,MMR,34.337989731417544
+Namibia,2022,5412.5,Wheat,0.085,Temperature change,2889.662,Africa,NAM,1873.056433589811
+Nepal,2022,2991.1,Wheat,0.964,Temperature change,29715.436,Asia,NPL,100.65812259998474
+Netherlands (Kingdom of the),2022,9393.1,Wheat,2.579,Temperature change,17904.421,Europe,NLD,524.6246164564608
+New Caledonia,2022,667.8,Wheat,1.676,Temperature change,287.123,Oceania,NCL,2325.83248294285
+New Zealand,2022,9390.0,Wheat,1.269,Temperature change,5131.734,Oceania,NZL,1829.7908660113715
+Niger,2022,2934.2,Wheat,0.449,Temperature change,25311.973,Africa,NER,115.92142580114161
+Nigeria,2022,2182.7,Wheat,0.874,Temperature change,223150.896,Africa,NGA,9.781273744022966
+North Macedonia,2022,3204.1,Wheat,1.583,Temperature change,1840.233,Europe,MKD,1741.138214563047
+Norway,2022,5103.4,Wheat,1.923,Temperature change,5456.801,Europe,NOR,935.2365974130263
+Oman,2022,2008.5,Wheat,1.342,Temperature change,4730.226,Asia,OMN,424.6097332347334
+Pakistan,2022,2919.6,Wheat,1.39,Temperature change,243700.667,Asia,PAK,11.98027086236904
+Palestine,2022,2571.3,Wheat,1.012,Temperature change,5305.27,Asia,PSE,484.66901778797313
+Paraguay,2022,2246.1,Wheat,0.829,Temperature change,6760.464,South America,PRY,332.24050893548133
+Peru,2022,1766.9,Wheat,0.512,Temperature change,33475.438,South America,PER,52.78198301692124
+Poland,2022,5239.4,Wheat,2.017,Temperature change,38385.739,Europe,POL,136.4933992803942
+Portugal,2022,1994.2,Wheat,2.188,Temperature change,10417.073,Europe,PRT,191.4357324749476
+Qatar,2022,1800.0,Wheat,1.887,Temperature change,2892.455,Asia,QAT,622.3087308186299
+Republic of Korea,2022,4184.8,Wheat,1.636,Temperature change,51782.512,Asia,KOR,80.8149284067177
+Republic of Moldova,2022,2580.2,Wheat,1.921,Temperature change,3039.985,Europe,MDA,848.7541879318482
+Romania,2022,4004.4,Wheat,1.892,Temperature change,19166.772,Europe,ROU,208.92406921728917
+Russian Federation,2022,3550.8,Wheat,2.269,Temperature change,145579.899,Asia,RUS,24.390729931746964
+Rwanda,2022,1158.7,Wheat,,Temperature change,13651.03,Africa,RWA,84.88004201880737
+Saudi Arabia,2022,6800.0,Wheat,1.804,Temperature change,32175.352,Asia,SAU,211.341899227707
+Serbia,2022,4927.7,Wheat,1.977,Temperature change,6791.213,Europe,SRB,725.5993885039388
+Slovakia,2022,4975.0,Wheat,2.028,Temperature change,5473.197,Europe,SVK,908.9751382966848
+Slovenia,2022,5469.9,Wheat,2.495,Temperature change,2115.228,Europe,SVN,2585.9623643408654
+Somalia,2022,399.1,Wheat,1.149,Temperature change,17801.897,Africa,SOM,22.418959058127346
+South Africa,2022,3722.7,Wheat,1.014,Temperature change,62378.41,Africa,ZAF,59.679302502259986
+Spain,2022,2995.7,Wheat,2.401,Temperature change,47828.382,Europe,ESP,62.63435798434494
+Sudan,2022,2525.3,Wheat,1.008,Temperature change,49383.346,Africa,SDN,51.13667267503503
+Sweden,2022,6995.0,Wheat,2.133,Temperature change,10487.338,Europe,SWE,666.994808406099
+Switzerland,2022,5465.7,Wheat,2.882,Temperature change,8792.182,Europe,CHE,621.6545562864826
+Syrian Arab Republic,2022,1310.2,Wheat,1.448,Temperature change,22462.173,Asia,SYR,58.32917411863937
+Tajikistan,2022,3446.2,Wheat,2.22,Temperature change,10182.222,Asia,TJK,338.4526481547937
+Thailand,2022,1025.9,Wheat,0.943,Temperature change,71735.329,Asia,THA,14.301182057727791
+Tunisia,2022,1960.3,Wheat,1.971,Temperature change,12119.334,Africa,TUN,161.74981232467064
+Türkiye,2022,2991.6,Wheat,1.253,Temperature change,87058.473,Asia,TUR,34.36311133093271
+Turkmenistan,2022,1719.2,Wheat,2.554,Temperature change,7230.193,Asia,TKM,237.78065122189685
+Uganda,2022,1666.7,Wheat,1.423,Temperature change,47312.719,Africa,UGA,35.22731382231488
+Ukraine,2022,3924.9,Wheat,1.83,Temperature change,41048.766,Europe,UKR,95.61554176805218
+United Kingdom of Great Britain and Northern Ireland,2022,8590.4,Wheat,1.904,Temperature change,68179.315,Europe,GBR,125.99715910903475
+United Republic of Tanzania,2022,1100.0,Wheat,1.0,Temperature change,64711.821,Africa,TZA,16.99843989863923
+United States of America,2022,3126.5,Wheat,1.199,Temperature change,341534.045,North America,USA,9.15428504353058
+Uruguay,2022,4250.1,Wheat,0.577,Temperature change,3390.913,South America,URY,1253.379252136519
+Uzbekistan,2022,4987.8,Wheat,2.627,Temperature change,34938.955,Asia,UZB,142.75756100890823
+Venezuela (Bolivarian Republic of),2022,2583.1,Wheat,1.057,Temperature change,28213.017,South America,VEN,91.55702844541581
+Yemen,2022,1552.6,Wheat,,Temperature change,38222.876,Asia,YEM,40.61965405219638
+Zambia,2022,6998.6,Wheat,0.826,Temperature change,20152.938,Africa,ZMB,347.2744271827761
+Zimbabwe,2022,5145.6,Wheat,0.382,Temperature change,16069.056,Africa,ZWE,320.2179393736633

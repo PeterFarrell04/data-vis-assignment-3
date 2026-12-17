@@ -7,15 +7,16 @@ crops = pd.read_csv("raw-data/WorldWheat.csv")
 temp = pd.read_csv("raw-data/WorldTemp.csv")
 pop = pd.read_csv("raw-data/WorldPop.csv")
 cont = pd.read_csv("raw-data/WorldContinent.csv")
+codes = pd.read_csv("raw-data/CountryCodesSimple.csv")
 
 #might not include standard dev
 temp = temp[temp["Element"] == "Temperature change"]
 
 merged = pd.merge(
-    crops[["Area", "Year", "Value", "Item"]].rename(columns={"Value": "Crop Amount", "Item": "Crop Type"}),
+    crops[["Area", "Year", "Value"]].rename(columns={"Value": "Wheat Amount"}),
     temp[["Area", "Year", "Value", "Element"]].rename(columns={"Value": "Temp Val", "Element" : "Temp Type"}),
     on=["Area", "Year"],
-    how="left"
+    how="right"
 )
 
 merged = pd.merge(
@@ -24,8 +25,6 @@ merged = pd.merge(
     on=["Area", "Year"],
     how="left"
 )
-
-l = set()
 
 for i in merged.index:
     area_val = merged.loc[i, "Area"]
@@ -37,14 +36,26 @@ for i in merged.index:
 
     if not matches.empty:
         merged.loc[i, "Continent"] = matches.iloc[0]
+
+l = set()
+for i in merged.index: 
+    area_val = merged.loc[i, "Area"]
+    if pd.isna(area_val):
+        continue
+    target = str(area_val).strip().casefold()
+    mask = codes["CLDR display name"].fillna("").str.strip().str.casefold() == target
+    matches = codes.loc[mask, "ISO3166-1-Alpha-3"]
+    if not matches.empty:
+        merged.loc[i, "Code"] = matches.iloc[0]
     else:
         l.add(area_val)
-
-for s in l:
+for s in l: 
     print(s)
+print(len(l))
 
-merged["Crop Per Capita"] = (merged["Crop Amount"] / merged["Pop Amount"])*1000.0
+merged["Wheat Per Capita"] = (merged["Wheat Amount"] / merged["Pop Amount"])*1000.0
 
+merged = merged[merged["Area"] != "China, mainland"]
 
 crops_2022 = crops[crops["Year"] == 2022]
 temp_2022 = temp[temp["Year"] == 2022]
