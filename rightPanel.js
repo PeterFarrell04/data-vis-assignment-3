@@ -63,7 +63,7 @@
       yScale.domain([
         d3.min(allData, d => d.tempVal || 0),
         d3.max(allData, d => d.tempVal) || 0
-      ]).nice();
+      ]);
     }else{
       xScale.domain([0, d3.max(data, d => d.cropAmount) || 0]).nice();
       yScale.domain([
@@ -159,14 +159,11 @@
 
 
 
-
-//LEGEND
-
 //modified from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
-var legend_keys = ["North America", "South America", "Europe", "Asia", "Oceana", "Africa"]
+var keys = ["North America", "South America", "Europe", "Asia", "Oceania", "Africa"]
 
 svg.selectAll("legend-dots")
-  .data(legend_keys)
+  .data(keys)
   .enter()
   .append("circle")
     .attr("cx", width)
