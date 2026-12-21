@@ -15,6 +15,17 @@
     .attr("height", "100%")
     .style("display", "block");
 
+
+  //adapted from: https://d3-graph-gallery.com/graph/interactivity_zoom.html
+  const zoom = d3.zoom()
+  .scaleExtent([1, 8])
+  .translateExtent([[0, 0], [width, height]])
+  .on("zoom", ({ transform }) => {
+    g.attr("transform", transform);
+    g.selectAll("path").attr("stroke-width", 1 / transform.k);
+  });
+
+svg.call(zoom);
   const g = svg
     .append("g")
     .attr("transform", `translate(${margin.left},${margin.top})`);
@@ -38,24 +49,28 @@
 
     Promise.all([
       d3.json(geoUrl),
-      d3.csv(popUrl, (d) => [d.code, +d.pop]),
     ])
-      .then(([topo, rows]) => {
-        const popByCode = new Map(rows);
-
+      .then(([topo]) => {
         g.selectAll("path")
           .data(topo.features)
           .join("path")
           .attr("d", path)
           .attr("fill", (d) => {
-            const test = data.find((element) => element.country == d.properties.name)
+            const test = data.find((element) => element.code == d.id)
             console.log(test)
-            const total = test?.tempVal ?? 0;
+            const total = test?.tempVal ?? null;
             //console.log(`${total} ${d.id}`)
-            return colorScale(total);
+            if (total) {
+              return colorScale(total);
+            }else{
+              return "#878787"
+            }
           })
+          .attr("class", function(d){ return "Country" } )
           .attr("stroke", "#ffffff")
-          .attr("stroke-width", 0.4);
+          .attr("stroke-width", 0.4)
+          .on("mouseover", mouseOver )
+          .on("mouseleave", mouseLeave )
       })
   }
 
@@ -68,11 +83,36 @@
     year: +d.Year,
     continent: d.Continent,
     pop: +d["Pop Amount"],
-    cropAmount: +d["Crop Amount"],
-    cropPer: +d["Crop Per Capita"],
-    tempVal: +d["Temp Val"]
+    cropAmount: +d["Wheat Amount"],
+    cropPer: +d["Wheat Per Capita"],
+    tempVal: +d["Temp Val"],
+    code: d.Code
   })).then(data => {
     allData = data;
     render(currentYear);
   });
+
+  let mouseOver = function(d) {
+    console.log("Hello")
+    d3.selectAll(".Country")
+      .transition()
+      .duration(200)
+      .style("opacity", .5)
+    d3.select(this)
+      .transition()
+      .duration(200)
+      .style("opacity", 1)
+  }
+
+  let mouseLeave = function(d) {
+    d3.selectAll(".Country")
+      .transition()
+      .duration(200)
+      .style("opacity", .8)
+    d3.select(this)
+      .transition()
+      .duration(200)
+      .style("opacity", 1)
+      .style("stroke", "transparent")
+  }
 })();

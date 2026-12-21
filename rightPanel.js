@@ -78,7 +78,7 @@
     yAxis.transition().duration(250).call(d3.axisLeft(yScale));
 
     dots.selectAll("circle.dot")
-      .data(data, d => d.country)
+      .data(data, d => d.code)
       .join(
         enter => enter.append("circle")
           .on("mouseover", showTooltip )
@@ -114,9 +114,10 @@
     year: +d.Year,
     continent: d.Continent,
     pop: +d["Pop Amount"],
-    cropAmount: +d["Crop Amount"],
-    cropPer: +d["Crop Per Capita"],
-    tempVal: +d["Temp Val"]
+    cropAmount: +d["Wheat Amount"],
+    cropPer: +d["Wheat Per Capita"],
+    tempVal: +d["Temp Val"],
+    code: d.Code
   })).then(data => {
     allData = data;
     render(currentYear);
@@ -136,9 +137,9 @@
     tooltip
       .html(`
         <strong>${d.country} - ${d.continent}</strong> <br/> 
-        Crop Production: ${d.cropAmount} <br/>
-        Temperature: ${d.tempVal} <br/>
-        Population: ${d.pop*1000}
+        Crop Production: ${d.cropAmount}Kg/Ha <br/>
+        Temperature Change: ${d.tempVal}℃ <br/>
+        Population: ${(d.pop*1000).toLocaleString()}
         `)
       .style("left", `${event.pageX + 15}px`)
       .style("top", `${event.pageY + 15}px`);
