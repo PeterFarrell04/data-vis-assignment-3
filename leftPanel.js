@@ -10,6 +10,18 @@
   let allData = [];
   let geoData = null;
   let currentYear = 1961;
+  const colorScale = d3
+    .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
+
+  function countryColor(d, data) {
+    const country = data.find((element) => element.code == d.id)
+    const total = country?.tempVal ?? null;
+    if (total) {
+      return colorScale(total);
+    }else{
+      return "#878787"
+    }
+  }
 
   const svg = d3.select("#chart-left")
     .append("svg")
@@ -17,7 +29,6 @@
     .attr("width", "100%")
     .attr("height", "100%")
     .style("display", "block");
-
 
   //adapted from: https://d3-graph-gallery.com/graph/interactivity_zoom.html
   const zoom = d3.zoom()
@@ -43,30 +54,28 @@ svg.call(zoom);
       .translate([width / 2, height / 2]);
     const path = d3.geoPath().projection(projection);
 
-    const colorScale = d3
-      .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
-
-
     g.selectAll("path")
       .data(geoData.features)
-      .join("path")
-      .attr("d", path)
-      .attr("fill", (d) => {
-        const test = data.find((element) => element.code == d.id)
-        console.log(test)
-        const total = test?.tempVal ?? null;
-        //console.log(`${total} ${d.id}`)
-        if (total) {
-          return colorScale(total);
-        }else{
-          return "#878787"
-        }
-      })
-      .attr("class", function(d){ return "Country" } )
-      .attr("stroke", "#ffffff")
-      .attr("stroke-width", 0.4)
-      .on("mouseover", mouseOver )
-      .on("mouseleave", mouseLeave )
+      .join(
+        enter => enter.append("path")
+          .attr("d", path)
+          .attr("fill", d => countryColor(d,data))
+          .attr("class", function(d){ return "Country" } )
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 0.4)
+          .on("mouseover", mouseOver )
+          .on("mouseleave", mouseLeave ),
+        update => update
+          .attr("d", path)
+          .attr("class", function(d){ return "Country" } )
+          .attr("stroke", "#ffffff")
+          .attr("stroke-width", 0.4)
+          .on("mouseover", mouseOver )
+          .on("mouseleave", mouseLeave )
+          .transition().duration(200)
+          .attr("fill", d => countryColor(d,data))
+      )
+
   }
 
   window.addEventListener("yearChange", e => {
