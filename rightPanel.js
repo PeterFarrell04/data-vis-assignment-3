@@ -6,7 +6,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip } from 
 
   const margin = { top: 15, right: 20, bottom: 25, left: 60 };
   const width = 520 - margin.left - margin.right;
-  const height = 280 - margin.top - margin.bottom;
+  const height = 400 - margin.top - margin.bottom;
 
   const svg = d3.select("#chart-right")
     .append("svg")
