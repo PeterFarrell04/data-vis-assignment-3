@@ -5,7 +5,10 @@
   const width = totalWidth - margin.left - margin.right;
   const height = totalHeight - margin.top - margin.bottom;
 
+  const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
+
   let allData = [];
+  let geoData = null;
   let currentYear = 1961;
 
   const svg = d3.select("#chart-left")
@@ -31,6 +34,7 @@ svg.call(zoom);
     .attr("transform", `translate(${margin.left},${margin.top})`);
 
   function render(year) {
+    if (!geoData) return
     currentYear = Number(year);
     const data = allData.filter(d => d.year === currentYear);
     const projection = d3.geoMercator()
@@ -42,43 +46,36 @@ svg.call(zoom);
     const colorScale = d3
       .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
 
-    const geoUrl =
-      "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
-    const popUrl =
-      "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world_population.csv";
 
-    Promise.all([
-      d3.json(geoUrl),
-    ])
-      .then(([topo]) => {
-        g.selectAll("path")
-          .data(topo.features)
-          .join("path")
-          .attr("d", path)
-          .attr("fill", (d) => {
-            const test = data.find((element) => element.code == d.id)
-            console.log(test)
-            const total = test?.tempVal ?? null;
-            //console.log(`${total} ${d.id}`)
-            if (total) {
-              return colorScale(total);
-            }else{
-              return "#878787"
-            }
-          })
-          .attr("class", function(d){ return "Country" } )
-          .attr("stroke", "#ffffff")
-          .attr("stroke-width", 0.4)
-          .on("mouseover", mouseOver )
-          .on("mouseleave", mouseLeave )
+    g.selectAll("path")
+      .data(geoData.features)
+      .join("path")
+      .attr("d", path)
+      .attr("fill", (d) => {
+        const test = data.find((element) => element.code == d.id)
+        console.log(test)
+        const total = test?.tempVal ?? null;
+        //console.log(`${total} ${d.id}`)
+        if (total) {
+          return colorScale(total);
+        }else{
+          return "#878787"
+        }
       })
+      .attr("class", function(d){ return "Country" } )
+      .attr("stroke", "#ffffff")
+      .attr("stroke-width", 0.4)
+      .on("mouseover", mouseOver )
+      .on("mouseleave", mouseLeave )
   }
 
   window.addEventListener("yearChange", e => {
     if (allData.length) render(e.detail.year);
   });
 
-  d3.csv("data/merged.csv", d => ({
+  Promise.all([
+    d3.json(geoUrl),
+    d3.csv("data/merged.csv", d => ({
     country: d.Area,
     year: +d.Year,
     continent: d.Continent,
@@ -87,7 +84,8 @@ svg.call(zoom);
     cropPer: +d["Wheat Per Capita"],
     tempVal: +d["Temp Val"],
     code: d.Code
-  })).then(data => {
+  }))]).then(([geo, data]) => {
+    geoData = geo;
     allData = data;
     render(currentYear);
   });
@@ -97,7 +95,7 @@ svg.call(zoom);
     d3.selectAll(".Country")
       .transition()
       .duration(200)
-      .style("opacity", .5)
+      .style("opacity", .4)
     d3.select(this)
       .transition()
       .duration(200)
