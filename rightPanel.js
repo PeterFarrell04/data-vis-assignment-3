@@ -1,3 +1,4 @@
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip } from "./utils.js";
 
 (() => {
   let allData = [];
@@ -35,7 +36,6 @@
       .style("pointer-events", "none")
       .style("user-select", "none");
     
-
   svg
     .append("text")
     .attr("x", width / 2)
@@ -57,7 +57,7 @@
     currentYear = Number(year);
     const data = allData.filter(d => d.year === currentYear);
 
-    variableAxes = true
+    const variableAxes = true
     if (variableAxes) {
       xScale.domain([0, d3.max(allData, d => d.cropAmount) || 0]).nice();
       yScale.domain([
@@ -77,14 +77,14 @@
     xAxis.transition().duration(250).call(d3.axisBottom(xScale));
     yAxis.transition().duration(250).call(d3.axisLeft(yScale));
 
-    dots.selectAll("circle.dot")
-      .data(data, d => d.code)
+    dots.selectAll("circle.Country")
+      .data(data, d => d.id)
       .join(
         enter => enter.append("circle")
-          .on("mouseover", showTooltip )
-          .on("mousemove", moveTooltip )
-          .on("mouseleave", hideTooltip )
-          .attr("class", "dot")
+          .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
+          .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
+          .on("mousemove", (event) => moveTooltip(event, tooltip) )
+          .attr("class", "Country")
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
           .attr("fill", d => colorScale(d.continent))
@@ -93,15 +93,14 @@
           .call(enter => enter.transition().duration(250).attr("r", d => sizeScale(d.pop))),
 
         update => update
-          .on("mouseover", showTooltip )
-          .on("mousemove", moveTooltip )
-          .on("mouseleave", hideTooltip )
+          .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
+          .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
+          .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .transition().duration(500)
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
           .attr("fill", d => colorScale(d.continent))
-          .attr("r", d => sizeScale(d.pop))
-          .style("opacity", 0.7),
+          .attr("r", d => sizeScale(d.pop)),
 
         exit => exit.transition().duration(200)
           .attr("r", 0)
@@ -117,7 +116,7 @@
     cropAmount: +d["Wheat Amount"],
     cropPer: +d["Wheat Per Capita"],
     tempVal: +d["Temp Val"],
-    code: d.Code
+    id: d.Code
   })).then(data => {
     allData = data;
     render(currentYear);
@@ -127,40 +126,7 @@
     if (allData.length) render(e.detail.year);
   });
     
-  //modified from - https://d3-graph-gallery.com/graph/bubble_tooltip.html
-  function showTooltip(event, d) {
-    tooltip
-      .transition()
-      .duration(200)
-      .style("opacity", 0.6);
-
-    tooltip
-      .html(`
-        <strong>${d.country} - ${d.continent}</strong> <br/> 
-        Crop Production: ${d.cropAmount}Kg/Ha <br/>
-        Temperature Change: ${d.tempVal}℃ <br/>
-        Population: ${(d.pop*1000).toLocaleString()}
-        `)
-      .style("left", `${event.pageX + 15}px`)
-      .style("top", `${event.pageY + 15}px`);
-  }
-
-  function moveTooltip(event) {
-    tooltip
-      .style("left", `${event.pageX + 15}px`)
-      .style("top", `${event.pageY + 15}px`);
-  }
-
-  function hideTooltip() {
-    tooltip.transition()
-      .duration(200)
-      .style("opacity", 0)
-  }
-
-
-
-
-//modified from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
+//adapted from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
 var keys = ["North America", "South America", "Europe", "Asia", "Oceania", "Africa"]
 
 svg.selectAll("legend-dots")

@@ -1,4 +1,7 @@
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip } from "./utils.js";
+
 (() => {
+
   const margin = { top: 0, right: 0, bottom: 0, left: 0 };
   const totalWidth = 520;
   const totalHeight = 280;
@@ -12,9 +15,12 @@
   let currentYear = 1961;
   const colorScale = d3
     .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
-
+  
+  function geoToCountryData(d, data) {
+    return data.find((element) => element.id == d.id)
+  }
   function countryColor(d, data) {
-    const country = data.find((element) => element.code == d.id)
+    const country = data.find((element) => element.id == d.id)
     const total = country?.tempVal ?? null;
     if (total) {
       return colorScale(total);
@@ -29,6 +35,18 @@
     .attr("width", "100%")
     .attr("height", "100%")
     .style("display", "block");
+  
+  var tooltip = d3.select("#chart-left")
+    .append("div")
+      .style("opacity", 0)
+      .attr("class", "tooltip")
+      .style("position", "fixed")
+      .style("background-color", "black")
+      .style("border-radius", "5px")
+      .style("padding", "10px")
+      .style("color", "white")
+      .style("pointer-events", "none")
+      .style("user-select", "none");
 
   //adapted from: https://d3-graph-gallery.com/graph/interactivity_zoom.html
   const zoom = d3.zoom()
@@ -60,28 +78,30 @@ svg.call(zoom);
         enter => enter.append("path")
           .attr("d", path)
           .attr("fill", d => countryColor(d,data))
-          .attr("class", function(d){ return "Country" } )
+          .attr("class", "Country")
           .attr("stroke", "#ffffff")
-          .attr("stroke-width", 0.4)
-          .on("mouseover", mouseOver )
-          .on("mouseleave", mouseLeave ),
+          .attr("stroke-width", 0.3)
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mousemove", (event) => moveTooltip(event, tooltip) ),
         update => update
           .attr("d", path)
-          .attr("class", function(d){ return "Country" } )
+          .attr("class", "Country" )
           .attr("stroke", "#ffffff")
           .attr("stroke-width", 0.4)
-          .on("mouseover", mouseOver )
-          .on("mouseleave", mouseLeave )
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .transition().duration(200)
           .attr("fill", d => countryColor(d,data))
       )
-
   }
 
   window.addEventListener("yearChange", e => {
     if (allData.length) render(e.detail.year);
   });
 
+  //adapted from: https://observablehq.com/@d3/choropleth/2
   Promise.all([
     d3.json(geoUrl),
     d3.csv("data/merged.csv", d => ({
@@ -92,34 +112,10 @@ svg.call(zoom);
     cropAmount: +d["Wheat Amount"],
     cropPer: +d["Wheat Per Capita"],
     tempVal: +d["Temp Val"],
-    code: d.Code
+    id: d.Code
   }))]).then(([geo, data]) => {
     geoData = geo;
     allData = data;
     render(currentYear);
   });
-
-  let mouseOver = function(d) {
-    console.log("Hello")
-    d3.selectAll(".Country")
-      .transition()
-      .duration(200)
-      .style("opacity", .4)
-    d3.select(this)
-      .transition()
-      .duration(200)
-      .style("opacity", 1)
-  }
-
-  let mouseLeave = function(d) {
-    d3.selectAll(".Country")
-      .transition()
-      .duration(200)
-      .style("opacity", .8)
-    d3.select(this)
-      .transition()
-      .duration(200)
-      .style("opacity", 1)
-      .style("stroke", "transparent")
-  }
 })();

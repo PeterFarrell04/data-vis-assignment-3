@@ -1,10 +1,8 @@
 ## TODO
 
-- tooltip and select on map
+- select on map and chart
 
 - crop symbol on each country (compute centroid?)
-
-- highlighting one chart highlights the other
 
 - historical display on scatter plot
 
