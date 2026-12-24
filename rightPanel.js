@@ -42,7 +42,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
     .attr("y", height + 36)
     .attr("font-size", 12)
     .attr("text-anchor", "middle")
-    .text("Crop Production (Kg/Ha)");
+    .text("Crop Yield (Kg/Ha)");
 
   svg
     .append("text")

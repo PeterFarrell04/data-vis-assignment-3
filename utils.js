@@ -25,10 +25,11 @@ export function mouseLeave(event, d) {
 //adapted from - https://d3-graph-gallery.com/graph/bubble_tooltip.html
 export function showTooltipNew(event, d, tooltip) {
     const temp = d?.tempVal ?? 0.0
-    const crop = d?.cropAmount ?? 0.0
+    const crop = (d?.cropAmount)?.toFixed(2) ?? 0.0
     const country = d?.country ?? "No Data"
     const continent = d?.continent ?? ""
     const pop = d?.pop ?? 0.0
+    const perCapita = (d?.cropPer)?.toFixed(2) ?? 0.0
     tooltip
       .transition()
       .duration(200)
@@ -36,7 +37,8 @@ export function showTooltipNew(event, d, tooltip) {
     tooltip
       .html(`
         <strong>${country} - ${continent}</strong> <br/> 
-        Crop Production: ${crop}Kg/Ha <br/>
+        Crop Yield: ${crop}Kg/Ha <br/>
+        Yield Per Capita: ${perCapita}Kg/Ha <br/>
         Temperature Change: ${temp}℃ <br/>
         Population: ${(pop*1000).toLocaleString()}
         `)

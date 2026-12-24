@@ -15,16 +15,16 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   let geoData = null;
   let geoCenters = null;
   let currentYear = 1961;
-  const sizeScale = d3.scaleSqrt().domain([0,d3.max(allData, d => d.cropAmount) || 1]).range([0,0.1])
+  const sizeScale = d3.scaleSqrt()
   const colorScale = d3
     .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
-  
+  const circleColorScale = d3 
+    .scaleSequential([0,d3.max(allData, d => d.cropAmount) || 1], d3.interpolateBrBG).clamp(true)
   function geoToCountryData(d, data) {
     return data.find((element) => element.id == d.id)
   }
   function iso2ToCountryData(iso2, data) {
-    console.log(iso2)
-    const ob = data.find((element) => element.iso2 == iso2)
+    const ob = data.find((element) => element.iso2 === iso2)
     if (ob) return ob.cropAmount
     else return 0.0
     //return data.find((element) => element.iso2 == d.iso2)
@@ -34,6 +34,15 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
     const total = country?.tempVal ?? null;
     if (total) {
       return colorScale(total);
+    }else{
+      return "#878787"
+    }
+  }
+  function circleColor(d, data) {
+    const country = data.find((element) => element.iso2 === d.properties.ISO)
+    const total = country?.cropAmount ?? null;
+    if (total) {
+      return circleColorScale(total);
     }else{
       return "#878787"
     }
@@ -117,23 +126,24 @@ svg.call(zoom);
           .attr("cx", function(d){ return projection(d.geometry.coordinates)[0] })
           .attr("cy", function(d){ return projection(d.geometry.coordinates)[1] })
           .attr("r",  function(d){ return sizeScale(iso2ToCountryData(d.properties.ISO,data)) })
-          .style("fill", "#060606")
-          .attr("fill-opacity", .1)
-          .attr("stroke", "#060606")
-          .attr("stroke-width", 1)
+          .attr("fill-opacity", 0.3)
+          .attr("stroke-width", 0.5)
           .attr("opacity", .4)
-          .style("pointer-events", "none"),
+          .style("pointer-events", "none")
+          .attr("stroke", "#060606")//.attr("stroke", d => circleColor(d,data))
+          .style("fill", d => circleColor(d,data))
+          ,
           update => update 
           .attr("cx", function(d){ return projection(d.geometry.coordinates)[0] })
           .attr("cy", function(d){ return projection(d.geometry.coordinates)[1] })
-          .style("fill", "#060606")
-          .attr("fill-opacity", .1)
-          .attr("stroke", "#060606")
-          .attr("stroke-width", 1)
+          .attr("fill-opacity", 0.3)
+          .attr("stroke-width", 0.5)
           .attr("opacity", .4)
           .style("pointer-events", "none")
           .transition().duration(300)
           .attr("r",  function(d){ return sizeScale(iso2ToCountryData(d.properties.ISO,data)) })
+          .attr("stroke", "#060606")//.attr("stroke", d => circleColor(d,data))
+          .style("fill", d => circleColor(d,data))
         )
   }
 
@@ -150,7 +160,11 @@ svg.call(zoom);
     geoData = geo;
     allData = data;
     geoCenters = centers;
-    console.log(geoCenters)
+
+    const maxCrop = d3.max(allData, d => d.cropAmount) || 1;
+    sizeScale.domain([0, maxCrop]).range([0, 10]);
+    circleColorScale.domain([0, maxCrop]);
+
     render(currentYear);
   });
 })();
