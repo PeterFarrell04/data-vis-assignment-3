@@ -1,4 +1,4 @@
-import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip } from "./utils.js";
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData } from "./utils.js";
 
 (() => {
   let allData = [];
@@ -108,16 +108,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip } from 
       );
   }
 
-  d3.csv("data/merged.csv", d => ({
-    country: d.Area,
-    year: +d.Year,
-    continent: d.Continent,
-    pop: +d["Pop Amount"],
-    cropAmount: +d["Wheat Amount"],
-    cropPer: +d["Wheat Per Capita"],
-    tempVal: +d["Temp Val"],
-    id: d.Code
-  })).then(data => {
+  getData().then(data => {
     allData = data;
     render(currentYear);
   });

@@ -1,4 +1,4 @@
-import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip } from "./utils.js";
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData } from "./utils.js";
 
 (() => {
 
@@ -9,15 +9,25 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip } from 
   const height = totalHeight - margin.top - margin.bottom;
 
   const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
+  const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
 
   let allData = [];
   let geoData = null;
+  let geoCenters = null;
   let currentYear = 1961;
+  const sizeScale = d3.scaleSqrt().domain([0,d3.max(allData, d => d.cropAmount) || 1]).range([0,0.1])
   const colorScale = d3
     .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
   
   function geoToCountryData(d, data) {
     return data.find((element) => element.id == d.id)
+  }
+  function iso2ToCountryData(iso2, data) {
+    console.log(iso2)
+    const ob = data.find((element) => element.iso2 == iso2)
+    if (ob) return ob.cropAmount
+    else return 0.0
+    //return data.find((element) => element.iso2 == d.iso2)
   }
   function countryColor(d, data) {
     const country = data.find((element) => element.id == d.id)
@@ -55,6 +65,10 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip } from 
   .on("zoom", ({ transform }) => {
     g.attr("transform", transform);
     g.selectAll("path").attr("stroke-width", 1 / transform.k);
+
+    //bubblesG.selectAll("circle")
+    //  .attr("stroke-width", 1 / transform.k)
+    //  .attr("r", d => sizeScale(iso2ToCountryData(d.properties.ISO, currentYearData)) / Math.sqrt(transform.k));
   });
 
 svg.call(zoom);
@@ -63,7 +77,7 @@ svg.call(zoom);
     .attr("transform", `translate(${margin.left},${margin.top})`);
 
   function render(year) {
-    if (!geoData) return
+    if (!geoData || !geoCenters) return
     currentYear = Number(year);
     const data = allData.filter(d => d.year === currentYear);
     const projection = d3.geoMercator()
@@ -95,6 +109,32 @@ svg.call(zoom);
           .transition().duration(200)
           .attr("fill", d => countryColor(d,data))
       )
+
+      g.selectAll("circle")
+        .data(geoCenters.features)
+        .join(
+          enter => enter.append("circle")
+          .attr("cx", function(d){ return projection(d.geometry.coordinates)[0] })
+          .attr("cy", function(d){ return projection(d.geometry.coordinates)[1] })
+          .attr("r",  function(d){ return sizeScale(iso2ToCountryData(d.properties.ISO,data)) })
+          .style("fill", "#060606")
+          .attr("fill-opacity", .1)
+          .attr("stroke", "#060606")
+          .attr("stroke-width", 1)
+          .attr("opacity", .4)
+          .style("pointer-events", "none"),
+          update => update 
+          .attr("cx", function(d){ return projection(d.geometry.coordinates)[0] })
+          .attr("cy", function(d){ return projection(d.geometry.coordinates)[1] })
+          .style("fill", "#060606")
+          .attr("fill-opacity", .1)
+          .attr("stroke", "#060606")
+          .attr("stroke-width", 1)
+          .attr("opacity", .4)
+          .style("pointer-events", "none")
+          .transition().duration(300)
+          .attr("r",  function(d){ return sizeScale(iso2ToCountryData(d.properties.ISO,data)) })
+        )
   }
 
   window.addEventListener("yearChange", e => {
@@ -104,18 +144,13 @@ svg.call(zoom);
   //adapted from: https://observablehq.com/@d3/choropleth/2
   Promise.all([
     d3.json(geoUrl),
-    d3.csv("data/merged.csv", d => ({
-    country: d.Area,
-    year: +d.Year,
-    continent: d.Continent,
-    pop: +d["Pop Amount"],
-    cropAmount: +d["Wheat Amount"],
-    cropPer: +d["Wheat Per Capita"],
-    tempVal: +d["Temp Val"],
-    id: d.Code
-  }))]).then(([geo, data]) => {
+    getData(),
+    d3.json(geoCentersUrl)
+]).then(([geo, data, centers]) => {
     geoData = geo;
     allData = data;
+    geoCenters = centers;
+    console.log(geoCenters)
     render(currentYear);
   });
 })();

@@ -2,11 +2,13 @@
   const slider = document.getElementById("year-slider");
   const yearLabel = document.getElementById("year-label");
   const playBtn = document.getElementById("play-toggle");
+  const nudgeLeft = document.getElementById("nudge-left");
+  const nudgeRight = document.getElementById("nudge-right");
 
   if (!slider) return;
 
   let timer = null;
-  const intervalMs = 300;
+  const intervalMs = 800;
 
   function setYear(year) {
     const numericYear = Number(year);
@@ -42,8 +44,20 @@
       const current = Number(slider.value);
       if (current < max) {
         setYear(current+1)
-      }else setYear(max)
+      }else {
+        setYear(max)
+        stopAnimation()
+      }
     }, intervalMs);
+  }
+
+  function toggleNudge(amount) {
+    console.log("nudge")
+    const clamp = (val, min, max) => Math.min(Math.max(val, min), max)
+    const min = Number(slider.min);
+    const max = Number(slider.max);
+    const next = Number(slider.value) + amount;
+    setYear(clamp(next,min,max))
   }
 
   slider.addEventListener("input", (e) => {
@@ -53,6 +67,13 @@
 
   if (playBtn) {
     playBtn.addEventListener("click", toggleAnimation);
+  }
+
+  if (nudgeLeft) {
+    nudgeLeft.addEventListener("click", () => toggleNudge(-1));
+  }
+  if (nudgeRight) {
+    nudgeRight.addEventListener("click", () => toggleNudge(1));
   }
   
   setYear(slider.value);
