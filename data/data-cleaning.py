@@ -45,8 +45,10 @@ for i in merged.index:
     target = str(area_val).strip().casefold()
     mask = codes["CLDR display name"].fillna("").str.strip().str.casefold() == target
     matches = codes.loc[mask, "ISO3166-1-Alpha-3"]
+    matches2 = codes.loc[mask, "ISO3166-1-Alpha-2"]
     if not matches.empty:
         merged.loc[i, "Code"] = matches.iloc[0]
+        merged.loc[i, "ISO2"] = matches2.iloc[0]
     else:
         l.add(area_val)
 for s in l: 

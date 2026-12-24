@@ -1,304 +1,304 @@
-CLDR display name,ISO3166-1-Alpha-3
-Afghanistan,AFG
-Åland Islands,ALA
-Albania,ALB
-Algeria,DZA
-American Samoa,ASM
-Andorra,AND
-Angola,AGO
-Anguilla,AIA
-Antarctica,ATA
-Antigua & Barbuda,ATG
-Argentina,ARG
-Armenia,ARM
-Aruba,ABW
-Australia,AUS
-Austria,AUT
-Azerbaijan,AZE
-Bahamas,BHS
-Bahrain,BHR
-Bangladesh,BGD
-Barbados,BRB
-Belarus,BLR
-Belgium,BEL
-Belize,BLZ
-Benin,BEN
-Bermuda,BMU
-Bhutan,BTN
-Bolivia,BOL
-Caribbean Netherlands,BES
-Bosnia,BIH
-Botswana,BWA
-Bouvet Island,BVT
-Brazil,BRA
-British Indian Ocean Territory,IOT
-British Virgin Islands,VGB
-Brunei,BRN
-Bulgaria,BGR
-Burkina Faso,BFA
-Burundi,BDI
-Cape Verde,CPV
-Cambodia,KHM
-Cameroon,CMR
-Canada,CAN
-Cayman Islands,CYM
-Central African Republic,CAF
-Chad,TCD
-Chile,CHL
-China,CHN
-Hong Kong,HKG
-Macao,MAC
-Christmas Island,CXR
-Cocos Islands,CCK
-Colombia,COL
-Comoros,COM
-Congo - Brazzaville,COG
-Cook Islands,COK
-Costa Rica,CRI
-Croatia,HRV
-Cuba,CUB
-Curaçao,CUW
-Cyprus,CYP
-Czechia,CZE
-North Korea,PRK
-Congo - Kinshasa,COD
-Denmark,DNK
-Djibouti,DJI
-Dominica,DMA
-Dominican Republic,DOM
-Ecuador,ECU
-Egypt,EGY
-El Salvador,SLV
-Equatorial Guinea,GNQ
-Eritrea,ERI
-Estonia,EST
-Eswatini,SWZ
-Ethiopia,ETH
-Falkland Islands,FLK
-Faroe Islands,FRO
-Fiji,FJI
-Finland,FIN
-France,FRA
-French Guiana,GUF
-French Polynesia,PYF
-French Southern Territories,ATF
-Gabon,GAB
-Gambia,GMB
-Georgia,GEO
-Germany,DEU
-Ghana,GHA
-Gibraltar,GIB
-Greece,GRC
-Greenland,GRL
-Grenada,GRD
-Guadeloupe,GLP
-Guam,GUM
-Guatemala,GTM
-Guernsey,GGY
-Guinea,GIN
-Guinea-Bissau,GNB
-Guyana,GUY
-Haiti,HTI
-Heard & McDonald Islands,HMD
-Vatican City,VAT
-Honduras,HND
-Hungary,HUN
-Iceland,ISL
-India,IND
-Indonesia,IDN
-Iran,IRN
-Iraq,IRQ
-Ireland,IRL
-Isle of Man,IMN
-Israel,ISR
-Italy,ITA
-Côte d’Ivoire,CIV
-Jamaica,JAM
-Japan,JPN
-Jersey,JEY
-Jordan,JOR
-Kazakhstan,KAZ
-Kenya,KEN
-Kiribati,KIR
-Kuwait,KWT
-Kyrgyzstan,KGZ
-Laos,LAO
-Latvia,LVA
-Lebanon,LBN
-Lesotho,LSO
-Liberia,LBR
-Libya,LBY
-Liechtenstein,LIE
-Lithuania,LTU
-Luxembourg,LUX
-Madagascar,MDG
-Malawi,MWI
-Malaysia,MYS
-Maldives,MDV
-Mali,MLI
-Malta,MLT
-Marshall Islands,MHL
-Martinique,MTQ
-Mauritania,MRT
-Mauritius,MUS
-Mayotte,MYT
-Mexico,MEX
-Micronesia,FSM
-Monaco,MCO
-Mongolia,MNG
-Montenegro,MNE
-Montserrat,MSR
-Morocco,MAR
-Mozambique,MOZ
-Myanmar,MMR
-Namibia,NAM
-Nauru,NRU
-Nepal,NPL
-Netherlands,NLD
-New Caledonia,NCL
-New Zealand,NZL
-Nicaragua,NIC
-Niger,NER
-Nigeria,NGA
-Niue,NIU
-Norfolk Island,NFK
-Northern Mariana Islands,MNP
-North Macedonia,MKD
-Norway,NOR
-Oman,OMN
-Pakistan,PAK
-Palau,PLW
-Panama,PAN
-Papua New Guinea,PNG
-Paraguay,PRY
-Peru,PER
-Philippines,PHL
-Pitcairn,PCN
-Poland,POL
-Portugal,PRT
-Puerto Rico,PRI
-Qatar,QAT
-South Korea,KOR
-Moldova,MDA
-Réunion,REU
-Romania,ROU
-Russia,RUS
-Rwanda,RWA
-St. Barthélemy,BLM
-St. Helena,SHN
-St. Kitts & Nevis,KNA
-St. Lucia,LCA
-St. Martin,MAF
-St. Pierre & Miquelon,SPM
-St. Vincent & Grenadines,VCT
-Samoa,WSM
-San Marino,SMR
-São Tomé & Príncipe,STP
-Saudi Arabia,SAU
-Senegal,SEN
-Serbia,SRB
-Seychelles,SYC
-Sierra Leone,SLE
-Singapore,SGP
-Sint Maarten,SXM
-Slovakia,SVK
-Slovenia,SVN
-Solomon Islands,SLB
-Somalia,SOM
-South Africa,ZAF
-South Georgia & South Sandwich Islands,SGS
-South Sudan,SSD
-Spain,ESP
-Sri Lanka,LKA
-Palestine,PSE
-Sudan,SDN
-Suriname,SUR
-Svalbard & Jan Mayen,SJM
-Sweden,SWE
-Switzerland,CHE
-Syria,SYR
-Taiwan,TWN
-Tajikistan,TJK
-Thailand,THA
-Timor-Leste,TLS
-Togo,TGO
-Tokelau,TKL
-Tonga,TON
-Trinidad & Tobago,TTO
-Tunisia,TUN
-Türkiye,TUR
-Turkmenistan,TKM
-Turks & Caicos Islands,TCA
-Tuvalu,TUV
-Uganda,UGA
-Ukraine,UKR
-United Arab Emirates,ARE
-UK,GBR
-Tanzania,TZA
-U.S. Outlying Islands,UMI
-US,USA
-U.S. Virgin Islands,VIR
-Uruguay,URY
-Uzbekistan,UZB
-Vanuatu,VUT
-Venezuela,VEN
-Vietnam,VNM
-Wallis & Futuna,WLF
-Western Sahara,ESH
-Yemen,YEM
-Zambia,ZMB
-Zimbabwe,ZWE
-Serbia and Montenegro,SRB
-Democratic Republic of the Congo,COD
-Syrian Arab Republic,SYR
-"China, Taiwan Province of",TWN
-Netherlands (Kingdom of the),NLD
-Belgium-Luxembourg,BEL
-USSR,RUS
-United Republic of Tanzania,TZA
-Czechoslovakia,CZE
-Republic of Korea,KOR
-United States of America,USA
-Bosnia and Herzegovina,BIH
-Sudan (former),SDN
-United Kingdom of Great Britain and Northern Ireland,GBR
-"China, mainland",CHN
-Republic of Moldova,MDA
-Venezuela (Bolivarian Republic of),VEN
-Russian Federation,RUS
-Bolivia (Plurinational State of),BOL
-Yugoslav SFR,SRB
-Democratic People's Republic of Korea,PRK
-Ethiopia PDR,ETH
-Iran (Islamic Republic of),IRN
-Cabo Verde,CPV
-Micronesia (Federated States of),FSM
-Channel Islands,JEY
-Antigua and Barbuda,ATG
-South Georgia and the South Sandwich Islands,SGS
-Pacific Islands Trust Territory,FSM
-Saint Pierre and Miquelon,SPM
-Saint Vincent and the Grenadines,VCT
-United States Virgin Islands,VIR
-Midway Island,UMI
-Trinidad and Tobago,TTO
-"Ascension, Saint Helena and Tristan da Cunha",SHN
-Viet Nam,VNM
-Sao Tome and Principe,STP
-Wake Island,UMI
-Netherlands Antilles (former),BES
-Congo,COG
-Saint Kitts and Nevis,KNA
-Holy See,VAT
-"China, Hong Kong SAR",HKG
-Saint Lucia,LCA
-Turks and Caicos Islands,TCA
-Wallis and Futuna Islands,WLF
-Naoero,NRU
-Cocos (Keeling) Islands,CCK
-Côte d'Ivoire,CIV
-Svalbard and Jan Mayen Islands,SJM
-Falkland Islands (Malvinas),FLK
-"China, Macao SAR",MAC
-Brunei Darussalam,BRN
-Lao People's Democratic Republic,LAO
+CLDR display name,ISO3166-1-Alpha-3,ISO3166-1-Alpha-2
+Afghanistan,AFG,AF
+Åland Islands,ALA,AX
+Albania,ALB,AL
+Algeria,DZA,DZ
+American Samoa,ASM,AS
+Andorra,AND,AD
+Angola,AGO,AO
+Anguilla,AIA,AI
+Antarctica,ATA,AQ
+Antigua & Barbuda,ATG,AG
+Argentina,ARG,AR
+Armenia,ARM,AM
+Aruba,ABW,AW
+Australia,AUS,AU
+Austria,AUT,AT
+Azerbaijan,AZE,AZ
+Bahamas,BHS,BS
+Bahrain,BHR,BH
+Bangladesh,BGD,BD
+Barbados,BRB,BB
+Belarus,BLR,BY
+Belgium,BEL,BE
+Belize,BLZ,BZ
+Benin,BEN,BJ
+Bermuda,BMU,BM
+Bhutan,BTN,BT
+Bolivia,BOL,BO
+Caribbean Netherlands,BES,BQ
+Bosnia,BIH,BA
+Botswana,BWA,BW
+Bouvet Island,BVT,BV
+Brazil,BRA,BR
+British Indian Ocean Territory,IOT,IO
+British Virgin Islands,VGB,VG
+Brunei,BRN,BN
+Bulgaria,BGR,BG
+Burkina Faso,BFA,BF
+Burundi,BDI,BI
+Cape Verde,CPV,CV
+Cambodia,KHM,KH
+Cameroon,CMR,CM
+Canada,CAN,CA
+Cayman Islands,CYM,KY
+Central African Republic,CAF,CF
+Chad,TCD,TD
+Chile,CHL,CL
+China,CHN,CN
+Hong Kong,HKG,HK
+Macao,MAC,MO
+Christmas Island,CXR,CX
+Cocos Islands,CCK,CC
+Colombia,COL,CO
+Comoros,COM,KM
+Congo - Brazzaville,COG,CG
+Cook Islands,COK,CK
+Costa Rica,CRI,CR
+Croatia,HRV,HR
+Cuba,CUB,CU
+Curaçao,CUW,CW
+Cyprus,CYP,CY
+Czechia,CZE,CZ
+North Korea,PRK,KP
+Congo - Kinshasa,COD,CD
+Denmark,DNK,DK
+Djibouti,DJI,DJ
+Dominica,DMA,DM
+Dominican Republic,DOM,DO
+Ecuador,ECU,EC
+Egypt,EGY,EG
+El Salvador,SLV,SV
+Equatorial Guinea,GNQ,GQ
+Eritrea,ERI,ER
+Estonia,EST,EE
+Eswatini,SWZ,SZ
+Ethiopia,ETH,ET
+Falkland Islands,FLK,FK
+Faroe Islands,FRO,FO
+Fiji,FJI,FJ
+Finland,FIN,FI
+France,FRA,FR
+French Guiana,GUF,GF
+French Polynesia,PYF,PF
+French Southern Territories,ATF,TF
+Gabon,GAB,GA
+Gambia,GMB,GM
+Georgia,GEO,GE
+Germany,DEU,DE
+Ghana,GHA,GH
+Gibraltar,GIB,GI
+Greece,GRC,GR
+Greenland,GRL,GL
+Grenada,GRD,GD
+Guadeloupe,GLP,GP
+Guam,GUM,GU
+Guatemala,GTM,GT
+Guernsey,GGY,GG
+Guinea,GIN,GN
+Guinea-Bissau,GNB,GW
+Guyana,GUY,GY
+Haiti,HTI,HT
+Heard & McDonald Islands,HMD,HM
+Vatican City,VAT,VA
+Honduras,HND,HN
+Hungary,HUN,HU
+Iceland,ISL,IS
+India,IND,IN
+Indonesia,IDN,ID
+Iran,IRN,IR
+Iraq,IRQ,IQ
+Ireland,IRL,IE
+Isle of Man,IMN,IM
+Israel,ISR,IL
+Italy,ITA,IT
+Côte d’Ivoire,CIV,CI
+Jamaica,JAM,JM
+Japan,JPN,JP
+Jersey,JEY,JE
+Jordan,JOR,JO
+Kazakhstan,KAZ,KZ
+Kenya,KEN,KE
+Kiribati,KIR,KI
+Kuwait,KWT,KW
+Kyrgyzstan,KGZ,KG
+Laos,LAO,LA
+Latvia,LVA,LV
+Lebanon,LBN,LB
+Lesotho,LSO,LS
+Liberia,LBR,LR
+Libya,LBY,LY
+Liechtenstein,LIE,LI
+Lithuania,LTU,LT
+Luxembourg,LUX,LU
+Madagascar,MDG,MG
+Malawi,MWI,MW
+Malaysia,MYS,MY
+Maldives,MDV,MV
+Mali,MLI,ML
+Malta,MLT,MT
+Marshall Islands,MHL,MH
+Martinique,MTQ,MQ
+Mauritania,MRT,MR
+Mauritius,MUS,MU
+Mayotte,MYT,YT
+Mexico,MEX,MX
+Micronesia,FSM,FM
+Monaco,MCO,MC
+Mongolia,MNG,MN
+Montenegro,MNE,ME
+Montserrat,MSR,MS
+Morocco,MAR,MA
+Mozambique,MOZ,MZ
+Myanmar,MMR,MM
+Namibia,NAM,
+Nauru,NRU,NR
+Nepal,NPL,NP
+Netherlands,NLD,NL
+New Caledonia,NCL,NC
+New Zealand,NZL,NZ
+Nicaragua,NIC,NI
+Niger,NER,NE
+Nigeria,NGA,NG
+Niue,NIU,NU
+Norfolk Island,NFK,NF
+Northern Mariana Islands,MNP,MP
+North Macedonia,MKD,MK
+Norway,NOR,NO
+Oman,OMN,OM
+Pakistan,PAK,PK
+Palau,PLW,PW
+Panama,PAN,PA
+Papua New Guinea,PNG,PG
+Paraguay,PRY,PY
+Peru,PER,PE
+Philippines,PHL,PH
+Pitcairn,PCN,PN
+Poland,POL,PL
+Portugal,PRT,PT
+Puerto Rico,PRI,PR
+Qatar,QAT,QA
+South Korea,KOR,KR
+Moldova,MDA,MD
+Réunion,REU,RE
+Romania,ROU,RO
+Russia,RUS,RU
+Rwanda,RWA,RW
+St. Barthélemy,BLM,BL
+St. Helena,SHN,SH
+St. Kitts & Nevis,KNA,KN
+St. Lucia,LCA,LC
+St. Martin,MAF,MF
+St. Pierre & Miquelon,SPM,PM
+St. Vincent & Grenadines,VCT,VC
+Samoa,WSM,WS
+San Marino,SMR,SM
+São Tomé & Príncipe,STP,ST
+Saudi Arabia,SAU,SA
+Senegal,SEN,SN
+Serbia,SRB,RS
+Seychelles,SYC,SC
+Sierra Leone,SLE,SL
+Singapore,SGP,SG
+Sint Maarten,SXM,SX
+Slovakia,SVK,SK
+Slovenia,SVN,SI
+Solomon Islands,SLB,SB
+Somalia,SOM,SO
+South Africa,ZAF,ZA
+South Georgia & South Sandwich Islands,SGS,GS
+South Sudan,SSD,SS
+Spain,ESP,ES
+Sri Lanka,LKA,LK
+Palestine,PSE,PS
+Sudan,SDN,SD
+Suriname,SUR,SR
+Svalbard & Jan Mayen,SJM,SJ
+Sweden,SWE,SE
+Switzerland,CHE,CH
+Syria,SYR,SY
+Taiwan,TWN,TW
+Tajikistan,TJK,TJ
+Thailand,THA,TH
+Timor-Leste,TLS,TL
+Togo,TGO,TG
+Tokelau,TKL,TK
+Tonga,TON,TO
+Trinidad & Tobago,TTO,TT
+Tunisia,TUN,TN
+Türkiye,TUR,TR
+Turkmenistan,TKM,TM
+Turks & Caicos Islands,TCA,TC
+Tuvalu,TUV,TV
+Uganda,UGA,UG
+Ukraine,UKR,UA
+United Arab Emirates,ARE,AE
+UK,GBR,GB
+Tanzania,TZA,TZ
+U.S. Outlying Islands,UMI,UM
+US,USA,US
+U.S. Virgin Islands,VIR,VI
+Uruguay,URY,UY
+Uzbekistan,UZB,UZ
+Vanuatu,VUT,VU
+Venezuela,VEN,VE
+Vietnam,VNM,VN
+Wallis & Futuna,WLF,WF
+Western Sahara,ESH,EH
+Yemen,YEM,YE
+Zambia,ZMB,ZM
+Zimbabwe,ZWE,ZW
+Serbia and Montenegro,SRB,RS
+Democratic Republic of the Congo,COD,CD
+Syrian Arab Republic,SYR,SY
+"China, Taiwan Province of",TWN,TW
+Netherlands (Kingdom of the),NLD,NL
+Belgium-Luxembourg,BEL,BE
+USSR,RUS,RU
+United Republic of Tanzania,TZA,TZ
+Czechoslovakia,CZE,CZ
+Republic of Korea,KOR,KR
+United States of America,USA,US
+Bosnia and Herzegovina,BIH,BA
+Sudan (former),SDN,SD
+United Kingdom of Great Britain and Northern Ireland,GBR,GB
+"China, mainland",CHN,CN
+Republic of Moldova,MDA,MD
+Venezuela (Bolivarian Republic of),VEN,VE
+Russian Federation,RUS,RU
+Bolivia (Plurinational State of),BOL,BO
+Yugoslav SFR,SRB,RS
+Democratic People's Republic of Korea,PRK,KP
+Ethiopia PDR,ETH,ET
+Iran (Islamic Republic of),IRN,IR
+Cabo Verde,CPV,CV
+Micronesia (Federated States of),FSM,FM
+Channel Islands,JEY,JE
+Antigua and Barbuda,ATG,AG
+South Georgia and the South Sandwich Islands,SGS,GS
+Pacific Islands Trust Territory,FSM,FM
+Saint Pierre and Miquelon,SPM,PM
+Saint Vincent and the Grenadines,VCT,VC
+United States Virgin Islands,VIR,VI
+Midway Island,UMI,UM
+Trinidad and Tobago,TTO,TT
+"Ascension, Saint Helena and Tristan da Cunha",SHN,SH
+Viet Nam,VNM,VN
+Sao Tome and Principe,STP,ST
+Wake Island,UMI,UM
+Netherlands Antilles (former),BES,BQ
+Congo,COG,CG
+Saint Kitts and Nevis,KNA,KN
+Holy See,VAT,VA
+"China, Hong Kong SAR",HKG,HK
+Saint Lucia,LCA,LC
+Turks and Caicos Islands,TCA,TC
+Wallis and Futuna Islands,WLF,WF
+Naoero,NRU,NR
+Cocos (Keeling) Islands,CCK,CC
+Côte d'Ivoire,CIV,CI
+Svalbard and Jan Mayen Islands,SJM,SJ
+Falkland Islands (Malvinas),FLK,FK
+"China, Macao SAR",MAC,MO
+Brunei Darussalam,BRN,BN
+Lao People's Democratic Republic,LAO,LA
