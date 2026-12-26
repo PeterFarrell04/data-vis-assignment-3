@@ -85,6 +85,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
     .interrupt()
     .attr("r",  d => sizeScale(iso2ToCountryData(d.properties.ISO,data) / currentTransform.k))
     .attr("stroke-width", 1 / transform.k);
+    renderSizeLegend()
   });
 
 svg.call(zoom);
@@ -185,5 +186,61 @@ svg.call(zoom);
     circleColorScale.domain([0, maxCrop]);
 
     render(currentYear);
+    renderSizeLegend();
   });
+
+  const legendLayer = svg.append("g").attr("class", "legend");
+  function renderSizeLegend() {
+    legendLayer.selectAll("*").remove()
+    const maxPop = d3.max(allData, d => d.cropAmount) || 0
+    const roundPop = (num) => Math.ceil(num / 1000) * 1000;
+    const valuesToShow = [roundPop(maxPop*0.15),roundPop(maxPop*0.5),roundPop(maxPop*0.9)]
+    var xCircle = 35
+    var xLabel = 60
+    var yCircle = 360
+    legendLayer
+      .selectAll("legend")
+      .data(valuesToShow)
+      .join(
+        enter => enter
+        .append("circle")
+          .attr("cx", xCircle)
+          .attr("cy", function(d){ return yCircle - (sizeScale(d  * currentTransform.k)) } )
+          .attr("r", function(d){ return sizeScale(d  * currentTransform.k) })
+          .style("fill", "none")
+          .attr("stroke", "black")
+      )
+    legendLayer
+    .selectAll("legend")
+    .data(valuesToShow)
+    .enter()
+    .append("line")
+      .attr('x1', function(d){ return xCircle + sizeScale(d  * currentTransform.k) } )
+      .attr('x2', function(d,i) { return xLabel + (i*25) -1 })
+      .attr('y1', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
+      .attr('y2', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
+      .attr('stroke', 'black')
+      .style('stroke-dasharray', ('2,2'))
+  legendLayer
+    .selectAll("legend")
+    .data(valuesToShow)
+    .enter()
+    .append("text")
+      .attr('x', function(d,i) { return xLabel + (i*25) })
+      .attr('y', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
+      .text( function(d){ return d.toLocaleString() } )
+      .style("font-size", 8)
+      .attr('alignment-baseline', 'middle')
+  legendLayer
+    .selectAll("legend")
+    .data(valuesToShow)
+    .enter()
+    .append("text")
+      .attr('x', xCircle)
+      .attr("text-anchor", "middle")
+      .attr('y', yCircle - sizeScale(maxPop * currentTransform.k)*2 - 5)
+      .text( "Crop Yield (Kg/Ha)")
+      .style("font-size", 8)
+      .attr('alignment-baseline', 'middle')
+  }
 })();
