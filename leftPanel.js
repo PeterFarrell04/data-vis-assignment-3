@@ -1,4 +1,4 @@
-import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed } from "./utils.js";
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry } from "./utils.js";
 
 (() => {
 
@@ -22,15 +22,18 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
     .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
   const circleColorScale = d3 
     .scaleSequential([0,d3.max(allData, d => d.cropAmount) || 1], d3.interpolateBrBG).clamp(true)
+
   function geoToCountryData(d, data) {
     return data.find((element) => element.id == d.id)
   }
+
   function iso2ToCountryData(iso2, data) {
     const ob = data.find((element) => element.iso2 === iso2)
     if (ob) return ob.cropAmount
     else return 0.0
     //return data.find((element) => element.iso2 == d.iso2)
   }
+
   function countryColor(d, data) {
     const country = data.find((element) => element.id == d.id)
     const total = country?.tempVal ?? null;
@@ -40,6 +43,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
       return "#878787"
     }
   }
+
   function circleColor(d, data) {
     const country = data.find((element) => element.iso2 === d.properties.ISO)
     const total = country?.cropAmount ?? null;
@@ -90,6 +94,13 @@ svg.call(zoom);
 
   function render(year) {
     if (!geoData || !geoCenters) return
+
+    svg.on("click", (event) => {
+        if (event.target === svg.node()) {
+          setSelectedCountry(null);
+        }
+    });
+
     currentYear = Number(year);
     data = allData.filter(d => d.year === currentYear);
     const projection = d3.geoMercator()
@@ -109,13 +120,21 @@ svg.call(zoom);
           .attr("stroke-width", 0.3)
           .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
           .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
-          .on("mousemove", (event) => moveTooltip(event, tooltip) ),
+          .on("mousemove", (event) => moveTooltip(event, tooltip) )
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            setSelectedCountry(d);
+          }),
         update => update
           .attr("d", path)
           .attr("class", "Country" )
           .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
           .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            setSelectedCountry(d);
+          })
           .transition().duration(animationSpeed)
           .attr("fill", d => countryColor(d,data))
       )

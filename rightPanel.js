@@ -1,4 +1,4 @@
-import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed } from "./utils.js";
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry } from "./utils.js";
 
 (() => {
   let allData = [];
@@ -7,13 +7,12 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
   const margin = { top: 15, right: 20, bottom: 25, left: 60 };
   const width = 520 - margin.left - margin.right;
   const height = 400 - margin.top - margin.bottom;
-
-  const svg = d3.select("#chart-right")
+  const svgRoot = d3.select("#chart-right")
     .append("svg")
     .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+  const svg = svgRoot
     .append("g")
     .attr("transform", `translate(${margin.left},${margin.top})`);
-
   const xAxis = svg.append("g").attr("transform", `translate(0,${height})`);
   const yAxis = svg.append("g");
   const dots = svg.append("g");
@@ -53,6 +52,12 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
     .attr("text-anchor", "middle")
     .text("Temperature (℃)");
 
+  svgRoot.on("click", (event) => {
+      if (event.target === svgRoot.node()) {
+        setSelectedCountry(null);
+      }
+  });
+
   function render(year) {
     currentYear = Number(year);
     const data = allData.filter(d => d.year === currentYear);
@@ -84,6 +89,10 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
           .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            setSelectedCountry(d);
+          })
           .attr("class", "Country")
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
@@ -96,6 +105,10 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
           .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
+          .on("click", (event, d) => {
+            event.stopPropagation();
+            setSelectedCountry(d);
+          })
           .transition().duration(animationSpeed)
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
@@ -106,7 +119,66 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           .attr("r", 0)
           .remove()
       );
+    const country = getSelectedCountry();
+    renderTrajectory(country)
   }
+  const trajectoryLayer = svg.append("g").attr("class", "traj");
+  const trajectoryLine = d3.line()
+      .x(d => xScale(d.cropAmount))
+      .y(d => yScale(d.tempVal));
+
+  function renderTrajectory(countryId) {
+    if (!countryId) {
+      trajectoryLayer.selectAll("*").remove()
+      return
+    }
+    const trajectoryData = allData.filter(d => d.id === countryId && d.year <= 2023).sort((a, b) => d3.ascending(a.year, b.year));
+    const dataPre = trajectoryData.filter(d => d.year <= currentYear)
+    const dataPost = trajectoryData.filter(d => d.year >= currentYear)
+    
+    trajectoryLayer.selectAll("circle")
+    .data(trajectoryData, d => d.id)
+    .join(
+      enter => enter.append("circle")
+        .attr("class", "traj")
+        .attr("cx", d => xScale(d.cropAmount))
+        .attr("cy", d => yScale(d.tempVal))
+        .attr("stroke-width", 0.5)
+        .attr("stroke", "#8d8d8d")
+        .attr("stroke-opacity", 0.3)
+        .attr("fill-opacity", 0.0)
+        .attr("r", d => sizeScale(d.pop))
+    )
+    //modified from https://d3-graph-gallery.com/graph/connectedscatter_basic.html
+    trajectoryLayer.selectAll("path.traj-line-pre")
+        .data(dataPre.length ? [dataPre] : [])
+        .join(
+          enter => enter.append("path")
+            .attr("class", "traj-line-pre")
+            .attr("fill", "none")
+            .attr("stroke", "#060606")
+            .attr("stroke-width", 1.5)
+            .attr("stroke-opacity", 0.3)
+            .attr("stroke-dasharray", "1,2")
+            .attr("d", trajectoryLine),
+          update => update.attr("d", trajectoryLine),
+          exit => exit.remove()
+      );
+    trajectoryLayer.selectAll("path.traj-line-post")
+        .data(dataPost.length ? [dataPost] : [])
+        .join(
+          enter => enter.append("path")
+            .attr("class", "traj-line-post")
+            .attr("fill", "none")
+            .attr("stroke", "#060606")
+            .attr("stroke-width", 1.5)
+            .attr("stroke-opacity", 0.3)
+            .attr("d", trajectoryLine),
+          update => update.attr("d", trajectoryLine),
+          exit => exit.remove()
+      );
+    
+    }
 
   getData().then(data => {
     allData = data;
@@ -115,6 +187,11 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
 
   window.addEventListener("yearChange", e => {
     if (allData.length) render(e.detail.year);
+  });
+
+  window.addEventListener("selectedCountryChange", e => {
+    const country = getSelectedCountry();
+    renderTrajectory(country)
   });
     
 //adapted from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2

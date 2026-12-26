@@ -54,7 +54,6 @@ import { animationSpeed } from "./utils.js";
   }
 
   function toggleNudge(amount) {
-    console.log("nudge")
     const clamp = (val, min, max) => Math.min(Math.max(val, min), max)
     const min = Number(slider.min);
     const max = Number(slider.max);
