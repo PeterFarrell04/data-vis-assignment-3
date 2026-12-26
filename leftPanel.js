@@ -8,8 +8,10 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   const width = totalWidth - margin.left - margin.right;
   const height = totalHeight - margin.top - margin.bottom;
 
-  const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
-  const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
+  //const geoUrl = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
+  const geoUrl = "data/world.geojson"
+  //const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
+  const geoCentersUrl = "data/countries.geojson"
 
   let allData = [];
   let data = [];
@@ -19,7 +21,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   let currentTransform = d3.zoomIdentity;
   const sizeScale = d3.scaleSqrt()
   const colorScale = d3
-    .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
+    .scaleSequential([3.5,-2.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
   const circleColorScale = d3 
     .scaleSequential([0,d3.max(allData, d => d.cropAmount) || 1], d3.interpolateBrBG).clamp(true)
 
@@ -187,6 +189,7 @@ svg.call(zoom);
 
     render(currentYear);
     renderSizeLegend();
+    renderColorLegend();
   });
 
   const legendLayer = svg.append("g").attr("class", "legend");
@@ -243,4 +246,62 @@ svg.call(zoom);
       .style("font-size", 8)
       .attr('alignment-baseline', 'middle')
   }
+
+  const colorLegendLayer = svg.append("g").attr("class", "color-legend");
+//adapted from: https://observablehq.com/@d3/gradient-encoding, https://observablehq.com/@d3/color-legend
+function renderColorLegend() {
+  const legendWidth = 200;
+  const legendHeight = 5;
+  const x = totalWidth - legendWidth;
+  const y = totalHeight + 65;
+
+  const gradId = "legend-gradient";
+  const gradient = colorLegendLayer.append("linearGradient")
+    .attr("id", gradId)
+    .attr("x1", "0%")
+    .attr("x2", "100%")
+
+  const domain = colorScale.domain().reverse();
+  const stops = d3.range(0, 1.01, 0.1);
+  stops.forEach((t) => {
+    const value = domain[0] + t * (domain[1] - domain[0]);
+    gradient.append("stop")
+      .attr("offset", `${t * 100}%`)
+      .attr("stop-color", colorScale(value));
+  });
+  const group = colorLegendLayer.append("g")
+    .attr("transform", `translate(${x}, ${y})`);
+
+  group.append("text")
+    .attr("x", 0)
+    .attr("y", -5)
+    .style("font-size", 8)
+    .text("Temperature Change (℃)");
+
+  group.append("rect")
+    .attr("width", legendWidth)
+    .attr("height", legendHeight)
+    .style("fill", `url(#${gradId})`)
+    .attr("stroke", "#060606")
+    .attr("stroke-width", 0.5);
+
+  const legendAxisScale = d3.scaleLinear()
+    .domain(domain)
+    .range([0, legendWidth]);
+
+  const axis = d3.axisBottom(legendAxisScale)
+    .tickValues([3, 2, 1, 0, -1, -2])
+    .tickSize(2);
+
+  const textLabels = group.append("g")
+    .attr("transform", `translate(0, ${legendHeight})`)
+    .call(axis);
+
+  textLabels.select(".domain").remove();
+  textLabels.selectAll("text")
+    .style("font-size", 6)
+    .style("fill", "#060606");
+  textLabels.selectAll("line")
+    .attr("stroke", "#060606");
+}
 })();
