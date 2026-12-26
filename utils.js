@@ -1,4 +1,4 @@
-export const animationSpeed = 700
+export const animationSpeed = 500
 let selectedCountry = null
 
 export function setSelectedCountry(d) {

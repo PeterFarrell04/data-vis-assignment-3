@@ -1,13 +1,12 @@
 ## TODO
+- size legend on map
 
-- select on map and chart
-
-- historical display on scatter plot
-
-- size legend on scatter plot
+- temp legend on map
 
 - select crop controls
 
 - upgrade control interface
 
 - add titles and explanation where needed
+
+- update tooltip on change / animation

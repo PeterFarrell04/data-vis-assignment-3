@@ -156,10 +156,9 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           enter => enter.append("path")
             .attr("class", "traj-line-pre")
             .attr("fill", "none")
-            .attr("stroke", "#060606")
+            .attr("stroke", "#2e2e2e")
             .attr("stroke-width", 1.5)
-            .attr("stroke-opacity", 0.3)
-            .attr("stroke-dasharray", "1,2")
+            .attr("stroke-opacity", 0.2)
             .attr("d", trajectoryLine),
           update => update.attr("d", trajectoryLine),
           exit => exit.remove()
@@ -173,6 +172,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
             .attr("stroke", "#060606")
             .attr("stroke-width", 1.5)
             .attr("stroke-opacity", 0.3)
+            .attr("stroke-dasharray", "1,2")
             .attr("d", trajectoryLine),
           update => update.attr("d", trajectoryLine),
           exit => exit.remove()
@@ -183,6 +183,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
   getData().then(data => {
     allData = data;
     render(currentYear);
+    renderSizeLegend();
   });
 
   window.addEventListener("yearChange", e => {
@@ -196,6 +197,56 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
     
 //adapted from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
 var keys = ["North America", "South America", "Europe", "Asia", "Oceania", "Africa"]
+function renderSizeLegend() {
+  const maxPop = d3.max(allData, d => d.pop) || 0
+  //var valuesToShow = [10, (maxPop*0.75).nice(), maxPop.nice()]
+  const roundPop = (num) => Math.ceil(num / 1000) * 1000;
+  const valuesToShow = [roundPop(maxPop*0.01),roundPop(maxPop*0.15),roundPop(maxPop*0.5),roundPop(maxPop)]
+  var xCircle = 360
+  var xLabel = 400
+  var yCircle = 350
+  svg
+    .selectAll("legend")
+    .data(valuesToShow)
+    .enter()
+    .append("circle")
+      .attr("cx", xCircle)
+      .attr("cy", function(d){ return yCircle - sizeScale(d) } )
+      .attr("r", function(d){ return sizeScale(d) })
+      .style("fill", "none")
+      .attr("stroke", "black")
+  svg
+  .selectAll("legend")
+  .data(valuesToShow)
+  .enter()
+  .append("line")
+    .attr('x1', function(d){ return xCircle + sizeScale(d) } )
+    .attr('x2', xLabel)
+    .attr('y1', function(d){ return yCircle - sizeScale(d) } )
+    .attr('y2', function(d){ return yCircle - sizeScale(d) } )
+    .attr('stroke', 'black')
+    .style('stroke-dasharray', ('2,2'))
+svg
+  .selectAll("legend")
+  .data(valuesToShow)
+  .enter()
+  .append("text")
+    .attr('x', xLabel)
+    .attr('y', function(d){ return yCircle - sizeScale(d) } )
+    .text( function(d){ return d.toLocaleString() } )
+    .style("font-size", 8)
+    .attr('alignment-baseline', 'middle')
+svg
+  .selectAll("legend")
+  .data(valuesToShow)
+  .enter()
+  .append("text")
+    .attr('x', xLabel - 10)
+    .attr('y', yCircle - sizeScale(maxPop) - 10)
+    .text( "Population (1000s)")
+    .style("font-size", 8)
+    .attr('alignment-baseline', 'middle')
+}
 
 svg.selectAll("legend-dots")
   .data(keys)
@@ -206,7 +257,7 @@ svg.selectAll("legend-dots")
     .attr("r", 3)
     .style("opacity", 0.7)
     .style("fill", function(d){ return colorScale(d)})
-svg.selectAll("legen-labels")
+svg.selectAll("legend-labels")
   .data(keys)
   .enter()
   .append("text")
