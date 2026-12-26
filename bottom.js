@@ -1,3 +1,5 @@
+import { animationSpeed } from "./utils.js";
+
 (() => {
   const slider = document.getElementById("year-slider");
   const yearLabel = document.getElementById("year-label");
@@ -8,7 +10,7 @@
   if (!slider) return;
 
   let timer = null;
-  const intervalMs = 800;
+  const intervalMs = animationSpeed*1.1;
 
   function setYear(year) {
     const numericYear = Number(year);

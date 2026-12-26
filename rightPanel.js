@@ -1,4 +1,4 @@
-import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData } from "./utils.js";
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed } from "./utils.js";
 
 (() => {
   let allData = [];
@@ -74,8 +74,8 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
 
     sizeScale.domain([0, d3.max(allData, d => d.pop || 0)]).nice();
 
-    xAxis.transition().duration(250).call(d3.axisBottom(xScale));
-    yAxis.transition().duration(250).call(d3.axisLeft(yScale));
+    xAxis.transition().duration(animationSpeed).call(d3.axisBottom(xScale));
+    yAxis.transition().duration(animationSpeed).call(d3.axisLeft(yScale));
 
     dots.selectAll("circle.Country")
       .data(data, d => d.id)
@@ -90,19 +90,19 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           .attr("fill", d => colorScale(d.continent))
           .attr("r", 0)
           .style("opacity", 0.7)
-          .call(enter => enter.transition().duration(250).attr("r", d => sizeScale(d.pop))),
+          .call(enter => enter.transition().duration(animationSpeed).attr("r", d => sizeScale(d.pop))),
 
         update => update
           .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
           .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
-          .transition().duration(500)
+          .transition().duration(animationSpeed)
           .attr("cx", d => xScale(d.cropAmount))
           .attr("cy", d => yScale(d.tempVal))
           .attr("fill", d => colorScale(d.continent))
           .attr("r", d => sizeScale(d.pop)),
 
-        exit => exit.transition().duration(200)
+        exit => exit.transition().duration(animationSpeed)
           .attr("r", 0)
           .remove()
       );

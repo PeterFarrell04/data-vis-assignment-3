@@ -1,4 +1,4 @@
-import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData } from "./utils.js";
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed } from "./utils.js";
 
 (() => {
 
@@ -12,9 +12,11 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
 
   let allData = [];
+  let data = [];
   let geoData = null;
   let geoCenters = null;
   let currentYear = 1961;
+  let currentTransform = d3.zoomIdentity;
   const sizeScale = d3.scaleSqrt()
   const colorScale = d3
     .scaleSequential([3.5,-1.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
@@ -72,12 +74,13 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   .scaleExtent([1, 8])
   .translateExtent([[0, 0], [width, height]])
   .on("zoom", ({ transform }) => {
+    currentTransform = transform
     g.attr("transform", transform);
     g.selectAll("path").attr("stroke-width", 1 / transform.k);
-
-    //bubblesG.selectAll("circle")
-    //  .attr("stroke-width", 1 / transform.k)
-    //  .attr("r", d => sizeScale(iso2ToCountryData(d.properties.ISO, currentYearData)) / Math.sqrt(transform.k));
+    g.selectAll("circle")
+    .interrupt()
+    .attr("r",  d => sizeScale(iso2ToCountryData(d.properties.ISO,data) / currentTransform.k))
+    .attr("stroke-width", 1 / transform.k);
   });
 
 svg.call(zoom);
@@ -88,7 +91,7 @@ svg.call(zoom);
   function render(year) {
     if (!geoData || !geoCenters) return
     currentYear = Number(year);
-    const data = allData.filter(d => d.year === currentYear);
+    data = allData.filter(d => d.year === currentYear);
     const projection = d3.geoMercator()
       .scale(85)
       .center([0, 30])
@@ -110,12 +113,10 @@ svg.call(zoom);
         update => update
           .attr("d", path)
           .attr("class", "Country" )
-          .attr("stroke", "#ffffff")
-          .attr("stroke-width", 0.4)
           .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
           .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
-          .transition().duration(200)
+          .transition().duration(animationSpeed)
           .attr("fill", d => countryColor(d,data))
       )
 
@@ -131,18 +132,17 @@ svg.call(zoom);
           .attr("opacity", .4)
           .style("pointer-events", "none")
           .attr("stroke", "#060606")//.attr("stroke", d => circleColor(d,data))
-          .style("fill", d => circleColor(d,data))
-          ,
+          .style("fill", d => circleColor(d,data)),
           update => update 
           .attr("cx", function(d){ return projection(d.geometry.coordinates)[0] })
           .attr("cy", function(d){ return projection(d.geometry.coordinates)[1] })
           .attr("fill-opacity", 0.3)
-          .attr("stroke-width", 0.5)
           .attr("opacity", .4)
           .style("pointer-events", "none")
-          .transition().duration(300)
-          .attr("r",  function(d){ return sizeScale(iso2ToCountryData(d.properties.ISO,data)) })
-          .attr("stroke", "#060606")//.attr("stroke", d => circleColor(d,data))
+          .transition().duration(animationSpeed)
+          .attr("stroke-width", 1 / currentTransform.k)
+          .attr("r",  d => sizeScale(iso2ToCountryData(d.properties.ISO,data) / currentTransform.k))
+          .attr("stroke", "#060606")
           .style("fill", d => circleColor(d,data))
         )
   }

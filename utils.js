@@ -1,8 +1,12 @@
+export const animationSpeed = 700
+
 export function mouseOver(event, d) {
     d3.selectAll(".Country")
         .transition("select")
         .duration(200)
         .style("opacity", .2)
+        .attr("stroke", "#ffffff")
+        .attr("stroke-width", 0.3)
 
     const arr = d3.selectAll(".Country").filter(dx => dx.id === d.id)._groups[0]
     for (let i in arr) {
@@ -10,7 +14,9 @@ export function mouseOver(event, d) {
         .transition("select")
         .duration(200)
         .style("opacity", 1)
-        //.style("filter", "brightness(1.0) drop-shadow(0 0 2px #bcf3c6)")
+        .attr("stroke-width", 0.5)
+        .attr("stroke", "#060606")
+        .attr("stroke-opacity", 1.0);
     }
 }
 
@@ -19,6 +25,8 @@ export function mouseLeave(event, d) {
         .transition("select")
         .duration(200)
         .style("opacity", .8)
+        .attr("stroke", "#ffffff")
+        .attr("stroke-width", 0.3)
         //.style("filter", "brightness(1.0)")
 }
 
