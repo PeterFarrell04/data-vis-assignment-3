@@ -1,7 +1,4 @@
 ## TODO
-- size legend on map
-
-- temp legend on map
 
 - select crop controls
 
