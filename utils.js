@@ -1,5 +1,22 @@
 export const animationSpeed = 500
+export const crops = {
+  WHEAT : "Wheat",
+  POTATO : "Potato",
+  RICE : "Rice",
+  MAIZE : "Maize"
+}
 let selectedCountry = null
+let selectedCrop = crops.WHEAT
+
+export function getSelectedCrop() {
+  return selectedCrop
+}
+export function setSelectedCrop(crop) {
+  selectedCrop = crop
+  window.dispatchEvent(
+    new CustomEvent("cropChange")
+  );
+}
 
 export function setSelectedCountry(d) {
   if (d == null) {
@@ -85,6 +102,7 @@ export function showTooltipNew(event, d, tooltip) {
     const continent = d?.continent ?? ""
     const pop = d?.pop ?? 0.0
     const perCapita = (d?.cropPer)?.toFixed(2) ?? 0.0
+    const nri = (d?.nri)?.toFixed(2) ?? 0.0
     tooltip
       .transition()
       .duration(200)
@@ -92,9 +110,10 @@ export function showTooltipNew(event, d, tooltip) {
     tooltip
       .html(`
         <strong>${country} - ${continent}</strong> <br/> 
-        Crop Yield: ${crop}Kg/Ha <br/>
-        Yield Per Capita: ${perCapita}Kg/Ha <br/>
+        ${selectedCrop} Yield: ${crop}Kg/Ha <br/>
+        ${selectedCrop} Production Per Capita: ${perCapita}Kg <br/>
         Temperature Change: ${temp}℃ <br/>
+        National Rain Index: ${nri}mm/year <br/>
         Population: ${(pop*1000).toLocaleString()}
         `)
       .style("left", `${event.pageX + 15}px`)
@@ -114,15 +133,69 @@ export function hideTooltip(tooltip) {
 }
 
 export function getData() {
+  const crop = getSelectedCrop()
+  if (crop == crops.WHEAT) {
+    console.log(crop)
     return d3.csv("data/merged.csv", d => ({
       country: d.Area,
       year: +d.Year,
       continent: d.Continent,
       pop: +d["Pop Amount"],
-      cropAmount: +d["Wheat Amount"],
+      cropAmount: +d["Wheat Yield"],
+      cropProd: +d["Wheat Prod"],
       cropPer: +d["Wheat Per Capita"],
       tempVal: +d["Temp Val"],
+      nri: +d["NRI"],
       id: d.Code,
       iso2: d.ISO2
     }))
+  }
+  if (crop == crops.POTATO) {
+    console.log(crop)
+    return d3.csv("data/merged.csv", d => ({
+      country: d.Area,
+      year: +d.Year,
+      continent: d.Continent,
+      pop: +d["Pop Amount"],
+      cropAmount: +d["Potato Yield"],
+      cropProd: +d["Potato Prod"],
+      cropPer: +d["Potato Per Capita"],
+      tempVal: +d["Temp Val"],
+      nri: +d["NRI"],
+      id: d.Code,
+      iso2: d.ISO2
+    }))
+  }
+  if (crop == crops.RICE) {
+    console.log(crop)
+    return d3.csv("data/merged.csv", d => ({
+      country: d.Area,
+      year: +d.Year,
+      continent: d.Continent,
+      pop: +d["Pop Amount"],
+      cropAmount: +d["Rice Yield"],
+      cropProd: +d["Rice Prod"],
+      cropPer: +d["Rice Per Capita"],
+      tempVal: +d["Temp Val"],
+      nri: +d["NRI"],
+      id: d.Code,
+      iso2: d.ISO2
+    }))
+  }
+  if (crop == crops.MAIZE) {
+    console.log(crop)
+    return d3.csv("data/merged.csv", d => ({
+      country: d.Area,
+      year: +d.Year,
+      continent: d.Continent,
+      pop: +d["Pop Amount"],
+      cropAmount: +d["Maize Yield"],
+      cropProd: +d["Maize Prod"],
+      cropPer: +d["Maize Per Capita"],
+      tempVal: +d["Temp Val"],
+      nri: +d["NRI"],
+      id: d.Code,
+      iso2: d.ISO2
+    }))
+  }
 }

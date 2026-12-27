@@ -1,8 +1,9 @@
-import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry } from "./utils.js";
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry, getSelectedCrop } from "./utils.js";
 
 (() => {
   let allData = [];
   let currentYear = 1961;
+  let xAxisLabel = null;
 
   const margin = { top: 15, right: 20, bottom: 25, left: 60 };
   const width = 520 - margin.left - margin.right;
@@ -35,13 +36,13 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
       .style("pointer-events", "none")
       .style("user-select", "none");
     
-  svg
+  xAxisLabel = svg
     .append("text")
     .attr("x", width / 2)
     .attr("y", height + 36)
     .attr("font-size", 12)
     .attr("text-anchor", "middle")
-    .text("Crop Yield (Kg/Ha)");
+    .text(`${getSelectedCrop()} Yield (Kg/Ha)`);
 
   svg
     .append("text")
@@ -148,6 +149,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
         .attr("stroke-opacity", 0.3)
         .attr("fill-opacity", 0.0)
         .attr("r", d => sizeScale(d.pop))
+        .style("pointer-events", "none")
     )
     //modified from https://d3-graph-gallery.com/graph/connectedscatter_basic.html
     trajectoryLayer.selectAll("path.traj-line-pre")
@@ -159,7 +161,8 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
             .attr("stroke", "#2e2e2e")
             .attr("stroke-width", 1.5)
             .attr("stroke-opacity", 0.2)
-            .attr("d", trajectoryLine),
+            .attr("d", trajectoryLine)
+            .style("pointer-events", "none"),
           update => update.attr("d", trajectoryLine),
           exit => exit.remove()
       );
@@ -173,18 +176,28 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
             .attr("stroke-width", 1.5)
             .attr("stroke-opacity", 0.3)
             .attr("stroke-dasharray", "1,2")
-            .attr("d", trajectoryLine),
+            .attr("d", trajectoryLine)
+            .style("pointer-events", "none"),
           update => update.attr("d", trajectoryLine),
           exit => exit.remove()
       );
     
     }
 
-  getData().then(data => {
-    allData = data;
-    render(currentYear);
-    renderSizeLegend();
-  });
+  loadData()
+
+  function loadData() {
+    xAxisLabel.text(`${getSelectedCrop()} Yield (Kg/Ha)`)
+    getData().then(data => {
+      allData = data;
+      render(currentYear);
+      renderSizeLegend();
+    });
+  }
+
+  window.addEventListener("cropChange", e => {
+    loadData()
+  })
 
   window.addEventListener("yearChange", e => {
     if (allData.length) render(e.detail.year);
@@ -222,7 +235,7 @@ svg.selectAll("legend-labels")
   function renderSizeLegend() {
     const maxPop = d3.max(allData, d => d.pop) || 0
     //var valuesToShow = [10, (maxPop*0.75).nice(), maxPop.nice()]
-    const roundPop = (num) => Math.ceil(num / 1000) * 1000;
+    const roundPop = (num) => Math.ceil(num / 10000) * 10000;
     const valuesToShow = [roundPop(maxPop*0.01),roundPop(maxPop*0.15),roundPop(maxPop*0.5),roundPop(maxPop)]
     var xCircle = 360
     var xLabel = 400

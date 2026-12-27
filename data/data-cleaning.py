@@ -11,6 +11,9 @@ potatos_yield = pd.read_csv("raw-data/PotatosYield.csv")
 rice_prod = pd.read_csv("raw-data/RiceProd.csv")
 rice_yield = pd.read_csv("raw-data/RiceYield.csv")
 
+maize_prod = pd.read_csv("raw-data/MaizeProd.csv")
+maize_yield = pd.read_csv("raw-data/MaizeYield.csv")
+
 temp = pd.read_csv("raw-data/WorldTemp.csv")
 pop = pd.read_csv("raw-data/WorldPop.csv")
 cont = pd.read_csv("raw-data/WorldContinent.csv")
@@ -60,6 +63,18 @@ merged = pd.merge(
     how="left"
 )
 
+merged = pd.merge(
+    merged,
+    maize_prod[["Area","Year","Value"]].rename(columns={"Value": "Maize Prod"}),
+    on=["Area", "Year"],
+    how="left"
+)
+merged = pd.merge(
+    merged,
+    maize_yield[["Area","Year","Value"]].rename(columns={"Value": "Maize Yield"}),
+    on=["Area", "Year"],
+    how="left"
+)
 
 merged = pd.merge(
     merged,
@@ -109,6 +124,7 @@ print(len(l))
 merged["Wheat Per Capita"] = (merged["Wheat Prod"] / merged["Pop Amount"])
 merged["Potato Per Capita"] = (merged["Potato Prod"] / merged["Pop Amount"])
 merged["Rice Per Capita"] = (merged["Rice Prod"] / merged["Pop Amount"])
+merged["Maize Per Capita"] = (merged["Maize Prod"] / merged["Pop Amount"])
 
 merged = merged[merged["Area"] != "China, mainland"]
 

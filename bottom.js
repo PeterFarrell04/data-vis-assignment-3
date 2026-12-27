@@ -1,4 +1,4 @@
-import { animationSpeed } from "./utils.js";
+import { animationSpeed, crops, setSelectedCrop } from "./utils.js";
 
 (() => {
   const slider = document.getElementById("year-slider");
@@ -6,6 +6,7 @@ import { animationSpeed } from "./utils.js";
   const playBtn = document.getElementById("play-toggle");
   const nudgeLeft = document.getElementById("nudge-left");
   const nudgeRight = document.getElementById("nudge-right");
+  const cropPicker = document.getElementById("crop-pick");
 
   if (!slider) return;
 
@@ -38,7 +39,7 @@ import { animationSpeed } from "./utils.js";
       return;
     }
 
-    if (playBtn) playBtn.textContent = "Pause";
+    if (playBtn) playBtn.textContent = "Stop";
 
     timer = setInterval(() => {
       const min = Number(slider.min);
@@ -76,6 +77,17 @@ import { animationSpeed } from "./utils.js";
   if (nudgeRight) {
     nudgeRight.addEventListener("click", () => toggleNudge(1));
   }
-  
+  if (cropPicker) {
+    const cropValues = Object.values(crops)
+    d3.select(cropPicker)
+      .selectAll("option")
+      .data(cropValues)
+      .join("option")
+      .attr("value", (d) => d)
+      .text((d) => d);
+    cropPicker?.addEventListener("change", (e) => {
+      setSelectedCrop(e.target.value)
+    })
+  }
   setYear(slider.value);
 })();
