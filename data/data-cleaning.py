@@ -2,18 +2,26 @@ import pandas as pd
 import math
 import re
 
+crops_prod = pd.read_csv("raw-data/WheatProd.csv")
+crops_yield = pd.read_csv("raw-data/WheatYield.csv")
 
-crops = pd.read_csv("raw-data/WorldWheat.csv")
+potatos_prod = pd.read_csv("raw-data/PotatosProd.csv")
+potatos_yield = pd.read_csv("raw-data/PotatosYield.csv")
+
+rice_prod = pd.read_csv("raw-data/RiceProd.csv")
+rice_yield = pd.read_csv("raw-data/RiceYield.csv")
+
 temp = pd.read_csv("raw-data/WorldTemp.csv")
 pop = pd.read_csv("raw-data/WorldPop.csv")
 cont = pd.read_csv("raw-data/WorldContinent.csv")
 codes = pd.read_csv("raw-data/CountryCodesSimple.csv")
+rain = pd.read_csv("raw-data/Rain.csv")
 
 #might not include standard dev
 temp = temp[temp["Element"] == "Temperature change"]
 
 merged = pd.merge(
-    crops[["Area", "Year", "Value"]].rename(columns={"Value": "Wheat Amount"}),
+    crops_yield[["Area", "Year", "Value"]].rename(columns={"Value": "Wheat Yield"}),
     temp[["Area", "Year", "Value", "Element"]].rename(columns={"Value": "Temp Val", "Element" : "Temp Type"}),
     on=["Area", "Year"],
     how="right"
@@ -21,7 +29,50 @@ merged = pd.merge(
 
 merged = pd.merge(
     merged,
+    crops_prod[["Area","Year","Value"]].rename(columns={"Value": "Wheat Prod"}),
+    on=["Area", "Year"],
+    how="left"
+)
+
+merged = pd.merge(
+    merged,
+    potatos_prod[["Area","Year","Value"]].rename(columns={"Value": "Potato Prod"}),
+    on=["Area", "Year"],
+    how="left"
+)
+merged = pd.merge(
+    merged,
+    potatos_yield[["Area","Year","Value"]].rename(columns={"Value": "Potato Yield"}),
+    on=["Area", "Year"],
+    how="left"
+)
+
+merged = pd.merge(
+    merged,
+    rice_prod[["Area","Year","Value"]].rename(columns={"Value": "Rice Prod"}),
+    on=["Area", "Year"],
+    how="left"
+)
+merged = pd.merge(
+    merged,
+    rice_yield[["Area","Year","Value"]].rename(columns={"Value": "Rice Yield"}),
+    on=["Area", "Year"],
+    how="left"
+)
+
+
+merged = pd.merge(
+    merged,
     pop[["Area", "Year", "Value"]].rename(columns={"Value": "Pop Amount"}),
+    on=["Area", "Year"],
+    how="left"
+)
+
+
+rain = rain[rain["Variable"] == "National Rainfall Index (NRI)"]
+merged = pd.merge(
+    merged,
+    rain[["Area", "Year", "Value"]].rename(columns={"Value": "NRI"}),
     on=["Area", "Year"],
     how="left"
 )
@@ -55,11 +106,13 @@ for s in l:
     print(s)
 print(len(l))
 
-merged["Wheat Per Capita"] = (merged["Wheat Amount"] / merged["Pop Amount"])*1000.0
+merged["Wheat Per Capita"] = (merged["Wheat Prod"] / merged["Pop Amount"])
+merged["Potato Per Capita"] = (merged["Potato Prod"] / merged["Pop Amount"])
+merged["Rice Per Capita"] = (merged["Rice Prod"] / merged["Pop Amount"])
 
 merged = merged[merged["Area"] != "China, mainland"]
 
-crops_2022 = crops[crops["Year"] == 2022]
+crops_yield_2022 = crops_yield[crops_yield["Year"] == 2022]
 temp_2022 = temp[temp["Year"] == 2022]
 
 print("Merged file of size: " + str(merged.size))
