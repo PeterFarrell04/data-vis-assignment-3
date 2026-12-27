@@ -1,9 +1,7 @@
 ## TODO
 
-- select crop controls
-
-- upgrade control interface
-
-- add titles and explanation where needed
+- explanation where needed (?)
 
 - update tooltip on change / animation
+
+- fix spacing on left legend
