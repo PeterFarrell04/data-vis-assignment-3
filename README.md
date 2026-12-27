@@ -2,6 +2,6 @@
 
 - explanation where needed (?)
 
-- update tooltip on change / animation
-
 - fix spacing on left legend
+
+- reset animation when play pressed at end

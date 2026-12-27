@@ -1,9 +1,10 @@
-import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry, getSelectedCrop } from "./utils.js";
+import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry, getSelectedCrop, updateTooltip } from "./utils.js";
 
 (() => {
   let allData = [];
   let currentYear = 1961;
   let xAxisLabel = null;
+  let hovered = null;
 
   const margin = { top: 15, right: 20, bottom: 25, left: 60 };
   const width = 520 - margin.left - margin.right;
@@ -103,8 +104,14 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
           .call(enter => enter.transition().duration(animationSpeed).attr("r", d => sizeScale(d.pop))),
 
         update => update
-          .on("mouseover.tooltip", (event, d) => showTooltipNew(event,d,tooltip) ).on("mouseover.highlight", mouseOver)
-          .on("mouseleave.tooltip", () => hideTooltip(tooltip) ).on("mouseleave.highlight", mouseLeave)
+          .on("mouseover.tooltip", (event, d) => { 
+            showTooltipNew(event,d,tooltip)
+            hovered = d
+          }).on("mouseover.highlight", mouseOver)
+          .on("mouseleave.tooltip", () => { 
+            hideTooltip(tooltip) 
+            hovered = null
+          }).on("mouseleave.highlight", mouseLeave)
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .on("click", (event, d) => {
             event.stopPropagation();
@@ -200,7 +207,10 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
   })
 
   window.addEventListener("yearChange", e => {
-    if (allData.length) render(e.detail.year);
+    if (allData.length) {
+      render(e.detail.year);
+      if (hovered !== null) updateTooltip(tooltip,hovered)
+    }
   });
 
   window.addEventListener("selectedCountryChange", e => {

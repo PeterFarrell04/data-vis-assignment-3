@@ -1,4 +1,4 @@
-import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry } from "./utils.js";
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry, updateTooltip } from "./utils.js";
 
 (() => {
 
@@ -12,7 +12,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   const geoUrl = "data/world.geojson"
   //const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
   const geoCentersUrl = "data/countries.geojson"
-
+  let hovered = null;
   let allData = [];
   let data = [];
   let geoData = null;
@@ -121,8 +121,14 @@ svg.call(zoom);
           .attr("class", "Country")
           .attr("stroke", "#ffffff")
           .attr("stroke-width", 0.3)
-          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
-          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => {
+            showTooltipNew(event,geoToCountryData(d, data),tooltip)
+            hovered = d
+          })
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => { 
+            hideTooltip(tooltip) 
+            hovered = null
+          } )
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .on("click", (event, d) => {
             event.stopPropagation();
@@ -131,8 +137,14 @@ svg.call(zoom);
         update => update
           .attr("d", path)
           .attr("class", "Country" )
-          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
-          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => {
+            showTooltipNew(event,geoToCountryData(d, data),tooltip)
+            hovered = d
+          })
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => {
+            hideTooltip(tooltip) 
+            hovered = null
+          })
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .on("click", (event, d) => {
             event.stopPropagation();
@@ -170,7 +182,10 @@ svg.call(zoom);
   }
 
   window.addEventListener("yearChange", e => {
-    if (allData.length) render(e.detail.year);
+    if (allData.length) {
+      render(e.detail.year);
+      if (hovered !== null) updateTooltip(tooltip,geoToCountryData(hovered,data))
+    }
   });
 
 

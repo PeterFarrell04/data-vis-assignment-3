@@ -6,6 +6,7 @@ export const crops = {
   MAIZE : "Maize"
 }
 let selectedCountry = null
+let tooltipCountry = null
 let selectedCrop = crops.WHEAT
 
 export function getSelectedCrop() {
@@ -96,6 +97,7 @@ function updateSelection(d) {
 
 //adapted from - https://d3-graph-gallery.com/graph/bubble_tooltip.html
 export function showTooltipNew(event, d, tooltip) {
+    tooltipCountry = d
     const temp = d?.tempVal ?? 0.0
     const crop = (d?.cropAmount)?.toFixed(2) ?? 0.0
     const country = d?.country ?? "No Data"
@@ -116,8 +118,6 @@ export function showTooltipNew(event, d, tooltip) {
         National Rain Index: ${nri}mm/year <br/>
         Population: ${(pop*1000).toLocaleString()}
         `)
-      .style("left", `${event.pageX + 15}px`)
-      .style("top", `${event.pageY + 15}px`);
 }
 
 export function moveTooltip(event, tooltip) {
@@ -127,15 +127,34 @@ export function moveTooltip(event, tooltip) {
 }
 
 export function hideTooltip(tooltip) {
+  tooltipCountry = null
     tooltip.transition()
       .duration(200)
       .style("opacity", 0)
 }
 
+export function updateTooltip(tooltip, d) {
+    const temp = d?.tempVal ?? 0.0
+    const crop = (d?.cropAmount)?.toFixed(2) ?? 0.0
+    const country = d?.country ?? "No Data"
+    const continent = d?.continent ?? ""
+    const pop = d?.pop ?? 0.0
+    const perCapita = (d?.cropPer)?.toFixed(2) ?? 0.0
+    const nri = (d?.nri)?.toFixed(2) ?? 0.0
+    tooltip
+      .html(`
+        <strong>${country} - ${continent}</strong> <br/> 
+        ${selectedCrop} Yield: ${crop}Kg/Ha <br/>
+        ${selectedCrop} Production Per Capita: ${perCapita}Kg <br/>
+        Temperature Change: ${temp}℃ <br/>
+        National Rain Index: ${nri}mm/year <br/>
+        Population: ${(pop*1000).toLocaleString()}
+        `)
+}
+
 export function getData() {
   const crop = getSelectedCrop()
   if (crop == crops.WHEAT) {
-    console.log(crop)
     return d3.csv("data/merged.csv", d => ({
       country: d.Area,
       year: +d.Year,
@@ -151,7 +170,6 @@ export function getData() {
     }))
   }
   if (crop == crops.POTATO) {
-    console.log(crop)
     return d3.csv("data/merged.csv", d => ({
       country: d.Area,
       year: +d.Year,
@@ -167,7 +185,6 @@ export function getData() {
     }))
   }
   if (crop == crops.RICE) {
-    console.log(crop)
     return d3.csv("data/merged.csv", d => ({
       country: d.Area,
       year: +d.Year,
@@ -183,7 +200,6 @@ export function getData() {
     }))
   }
   if (crop == crops.MAIZE) {
-    console.log(crop)
     return d3.csv("data/merged.csv", d => ({
       country: d.Area,
       year: +d.Year,
