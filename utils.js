@@ -46,7 +46,7 @@ export function mouseOver(event, d) {
     d3.selectAll(".Country")
         .transition("select")
         .duration(200)
-        .style("opacity", .2)
+        .style("opacity", 0.2)
         .attr("stroke", "#ffffff")
         .attr("stroke-width", 0.3)
 
@@ -71,7 +71,7 @@ function updateSelection(d) {
     d3.selectAll(".Country")
     .transition("select")
     .duration(200)
-    .style("opacity", .8)
+    .style("opacity", 0.8)
     .attr("stroke", "#ffffff")
     .attr("stroke-width", 0.3)
     return
@@ -79,16 +79,16 @@ function updateSelection(d) {
   d3.selectAll(".Country")
   .transition("select")
   .duration(200)
-  .style("opacity", .4)
+  .style("opacity", 0.3)
   .attr("stroke", "#ffffff")
-  .attr("stroke-width", 0.3)
+  .attr("stroke-width", 0.15)
   const selected = d3.selectAll(".Country").filter(dx => dx.id === selectedCountry)._groups[0]
   for (let i in selected) {
     d3.select(selected[i])
     .transition("select")
     .duration(200)
     .style("opacity", 1)
-    .attr("stroke-width", 0.5)
+    .attr("stroke-width", 0.8)
     .attr("stroke", "#060606")
     .attr("stroke-opacity", 1.0);
   }

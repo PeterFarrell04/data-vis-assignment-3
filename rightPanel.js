@@ -51,7 +51,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
     .attr("x", -height / 2)
     .attr("y", -38)
     .attr("text-anchor", "middle")
-    .text("Temperature (℃)");
+    .text("Temperature Anomaly (℃)");
 
   svgRoot.on("click", (event) => {
       if (event.target === svgRoot.node()) {
@@ -160,7 +160,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
             .attr("fill", "none")
             .attr("stroke", "#2e2e2e")
             .attr("stroke-width", 1.5)
-            .attr("stroke-opacity", 0.2)
+            .attr("stroke-opacity", 0.3)
             .attr("d", trajectoryLine)
             .style("pointer-events", "none"),
           update => update.attr("d", trajectoryLine),
@@ -174,7 +174,7 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
             .attr("fill", "none")
             .attr("stroke", "#060606")
             .attr("stroke-width", 1.5)
-            .attr("stroke-opacity", 0.3)
+            .attr("stroke-opacity", 0.4)
             .attr("stroke-dasharray", "1,2")
             .attr("d", trajectoryLine)
             .style("pointer-events", "none"),

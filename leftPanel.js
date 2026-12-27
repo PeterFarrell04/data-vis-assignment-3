@@ -283,7 +283,7 @@ function renderColorLegend() {
     .attr("x", 0)
     .attr("y", -5)
     .style("font-size", 8)
-    .text("Temperature Change (℃)");
+    .text("Temperature Anomaly (℃)");
 
   group.append("rect")
     .attr("width", legendWidth)

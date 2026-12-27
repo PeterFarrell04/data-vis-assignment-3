@@ -27,6 +27,39 @@ body {
   height: 100dvh;
 }
 
+.year-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.control-title {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.control-subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.controls-group {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .panel {
   display: flex;
   min-width: 0;
