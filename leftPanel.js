@@ -1,4 +1,4 @@
-import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry } from "./utils.js";
+import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getData, animationSpeed, setSelectedCountry, getSelectedCountry, updateTooltip } from "./utils.js";
 
 (() => {
 
@@ -12,7 +12,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   const geoUrl = "data/world.geojson"
   //const geoCentersUrl = "https://cdn.jsdelivr.net/gh/gavinr/world-countries-centroids@v1/dist/countries.geojson"
   const geoCentersUrl = "data/countries.geojson"
-
+  let hovered = null;
   let allData = [];
   let data = [];
   let geoData = null;
@@ -23,7 +23,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
   const colorScale = d3
     .scaleSequential([3.5,-2.5], d3.interpolateRdYlBu/*d3.interpolateLab(d3.schemeTableau10[0], d3.schemeTableau10[2])*/).clamp(true)
   const circleColorScale = d3 
-    .scaleSequential([0,d3.max(allData, d => d.cropAmount) || 1], d3.interpolateBrBG).clamp(true)
+    .scaleSequential([0,d3.max(allData, d => d.cropPer) || 1], d3.interpolateBrBG).clamp(true)
 
   function geoToCountryData(d, data) {
     return data.find((element) => element.id == d.id)
@@ -31,9 +31,8 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
 
   function iso2ToCountryData(iso2, data) {
     const ob = data.find((element) => element.iso2 === iso2)
-    if (ob) return ob.cropAmount
+    if (ob) return ob.cropPer
     else return 0.0
-    //return data.find((element) => element.iso2 == d.iso2)
   }
 
   function countryColor(d, data) {
@@ -48,7 +47,7 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
 
   function circleColor(d, data) {
     const country = data.find((element) => element.iso2 === d.properties.ISO)
-    const total = country?.cropAmount ?? null;
+    const total = country?.cropPer ?? null;
     if (total) {
       return circleColorScale(total);
     }else{
@@ -121,8 +120,14 @@ svg.call(zoom);
           .attr("class", "Country")
           .attr("stroke", "#ffffff")
           .attr("stroke-width", 0.3)
-          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
-          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => {
+            showTooltipNew(event,geoToCountryData(d, data),tooltip)
+            hovered = d
+          })
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => { 
+            hideTooltip(tooltip) 
+            hovered = null
+          } )
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .on("click", (event, d) => {
             event.stopPropagation();
@@ -131,8 +136,14 @@ svg.call(zoom);
         update => update
           .attr("d", path)
           .attr("class", "Country" )
-          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => showTooltipNew(event,geoToCountryData(d, data),tooltip))
-          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => hideTooltip(tooltip) )
+          .on("mouseover.highlight", mouseOver ).on("mouseover.tooltip", (event,d) => {
+            showTooltipNew(event,geoToCountryData(d, data),tooltip)
+            hovered = d
+          })
+          .on("mouseleave.highlight", mouseLeave ).on("mouseleave.tooltip", () => {
+            hideTooltip(tooltip) 
+            hovered = null
+          })
           .on("mousemove", (event) => moveTooltip(event, tooltip) )
           .on("click", (event, d) => {
             event.stopPropagation();
@@ -170,36 +181,46 @@ svg.call(zoom);
   }
 
   window.addEventListener("yearChange", e => {
-    if (allData.length) render(e.detail.year);
+    if (allData.length) {
+      render(e.detail.year);
+      if (hovered !== null) updateTooltip(tooltip,geoToCountryData(hovered,data))
+    }
   });
 
+
+  function loadData() {
   //adapted from: https://observablehq.com/@d3/choropleth/2
   Promise.all([
     d3.json(geoUrl),
     getData(),
     d3.json(geoCentersUrl)
-]).then(([geo, data, centers]) => {
-    geoData = geo;
-    allData = data;
-    geoCenters = centers;
+  ]).then(([geo, data, centers]) => {
+      geoData = geo;
+      allData = data;
+      geoCenters = centers;
 
-    const maxCrop = d3.max(allData, d => d.cropAmount) || 1;
-    sizeScale.domain([0, maxCrop]).range([0, 10]);
-    circleColorScale.domain([0, maxCrop]);
+      const maxCrop = d3.max(allData, d => d.cropPer) || 1;
+      sizeScale.domain([0, maxCrop]).range([0, 11]);
+      circleColorScale.domain([0, maxCrop]);
 
-    render(currentYear);
-    renderSizeLegend();
-    renderColorLegend();
-  });
+      render(currentYear);
+      renderSizeLegend();
+      renderColorLegend();
+    });
+  }
+  loadData()
+  window.addEventListener("cropChange", e => {
+    loadData()
+  })
 
   const legendLayer = svg.append("g").attr("class", "legend");
   function renderSizeLegend() {
     legendLayer.selectAll("*").remove()
-    const maxPop = d3.max(allData, d => d.cropAmount) || 0
-    const roundPop = (num) => Math.ceil(num / 1000) * 1000;
+    const maxPop = d3.max(allData, d => d.cropPer) || 0
+    const roundPop = (num) => Math.ceil(num / 100) * 100;
     const valuesToShow = [roundPop(maxPop*0.15),roundPop(maxPop*0.5),roundPop(maxPop*0.9)]
-    var xCircle = 35
-    var xLabel = 60
+    var xCircle = 50
+    var xLabel = 80
     var yCircle = 360
     legendLayer
       .selectAll("legend")
@@ -219,7 +240,7 @@ svg.call(zoom);
     .enter()
     .append("line")
       .attr('x1', function(d){ return xCircle + sizeScale(d  * currentTransform.k) } )
-      .attr('x2', function(d,i) { return xLabel + (i*25) -1 })
+      .attr('x2', function(d,i) { return xLabel + (i*20) -1 })
       .attr('y1', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
       .attr('y2', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
       .attr('stroke', 'black')
@@ -229,7 +250,7 @@ svg.call(zoom);
     .data(valuesToShow)
     .enter()
     .append("text")
-      .attr('x', function(d,i) { return xLabel + (i*25) })
+      .attr('x', function(d,i) { return xLabel + (i*20) })
       .attr('y', function(d){ return yCircle - sizeScale(d * currentTransform.k) } )
       .text( function(d){ return d.toLocaleString() } )
       .style("font-size", 8)
@@ -242,7 +263,7 @@ svg.call(zoom);
       .attr('x', xCircle)
       .attr("text-anchor", "middle")
       .attr('y', yCircle - sizeScale(maxPop * currentTransform.k)*2 - 5)
-      .text( "Crop Yield (Kg/Ha)")
+      .text( "Production Per Capita (Kg)")
       .style("font-size", 8)
       .attr('alignment-baseline', 'middle')
   }
@@ -276,7 +297,7 @@ function renderColorLegend() {
     .attr("x", 0)
     .attr("y", -5)
     .style("font-size", 8)
-    .text("Temperature Change (℃)");
+    .text("Temperature Anomaly (℃)");
 
   group.append("rect")
     .attr("width", legendWidth)
