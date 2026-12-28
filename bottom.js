@@ -39,6 +39,10 @@ import { animationSpeed, crops, setSelectedCrop } from "./utils.js";
       return;
     }
 
+    if (Number(slider.value) >= Number(slider.max)) {
+      setYear(Number(slider.min))
+    }
+
     if (playBtn) playBtn.textContent = "Stop";
 
     timer = setInterval(() => {

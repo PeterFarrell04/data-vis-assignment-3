@@ -33,7 +33,6 @@ import { mouseLeave, mouseOver, showTooltipNew, moveTooltip, hideTooltip, getDat
     const ob = data.find((element) => element.iso2 === iso2)
     if (ob) return ob.cropPer
     else return 0.0
-    //return data.find((element) => element.iso2 == d.iso2)
   }
 
   function countryColor(d, data) {

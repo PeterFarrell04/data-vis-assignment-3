@@ -16,7 +16,7 @@ body {
 .dashboard {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: minmax(0, 12fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 11fr) minmax(0, 1fr);
   grid-template-areas:
     "left right"
     "bottom bottom";
