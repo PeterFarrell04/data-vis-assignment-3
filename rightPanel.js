@@ -216,6 +216,8 @@ import { mouseOver, mouseLeave, showTooltipNew, moveTooltip, hideTooltip, getDat
   window.addEventListener("selectedCountryChange", e => {
     const country = getSelectedCountry();
     renderTrajectory(country)
+    if (country) toggleTrajectoryLegend(true)
+    else toggleTrajectoryLegend(false)
   });
     
 //adapted from: https://d3-graph-gallery.com/graph/custom_legend.html#cat2
@@ -242,6 +244,45 @@ svg.selectAll("legend-labels")
     .attr("font-size", 12)
     .style("opacity", 0.7)
     .style("alignment-baseline", "middle")
+
+const traj_legend = svg.append("g").attr("class", "traj_legend")
+function toggleTrajectoryLegend(on) {
+  if (!on) {
+    traj_legend.selectAll("*").remove()
+    return
+  }
+  
+  const traj_keys = [
+    { label: "Previous Historical Trajectory", dash: "none" },
+    { label: "Future Historical Trajectory", dash: "2,2" }
+  ];
+
+  traj_legend.selectAll("traj_row")
+  .data(traj_keys)
+  .enter()
+  .append("line")
+    .attr("x1", 10)
+    .attr("x2", 20)
+    .attr("y1", function(d,i){ return 0 + i*10})
+    .attr("y2", function(d,i){ return 10 + i*10})
+    .attr("stroke", "#000000")
+    .attr("stroke-width", 1)
+    .style("stroke-dasharray", d => d.dash);
+
+  traj_legend.selectAll("traj_row")
+  .data(traj_keys)
+  .enter()
+  .append("text")
+    .attr("x", 25)
+    .attr("y", function(d,i){ return 5 + i*10})
+    .attr("text-anchor", "start")
+    .attr("font-size", 12)
+    .style("opacity", 0.7)
+    .style("alignment-baseline", "central")
+    .text(d => d.label);
+}
+
+
   function renderSizeLegend() {
     const maxPop = d3.max(allData, d => d.pop) || 0
     //var valuesToShow = [10, (maxPop*0.75).nice(), maxPop.nice()]
